@@ -1,0 +1,16 @@
+[Unit]
+Description=DNU Campus Waste Recognition AI Service (FastAPI)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/campus-waste/ai
+Environment="AI_ALLOW_UNTRAINED_DEMO=1"
+Environment="AI_CONFIDENCE_THRESHOLD=0.55"
+ExecStart=/opt/campus-waste/ai/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8001
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

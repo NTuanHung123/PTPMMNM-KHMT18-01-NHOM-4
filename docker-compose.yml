@@ -1,0 +1,62 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: dnu_waste_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: campus_waste_db
+      MYSQL_USER: waste_user
+      MYSQL_PASSWORD: waste_password
+      MYSQL_ROOT_PASSWORD: root_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/migrations/001_init_schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed/001_campus_4_classes.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  ai:
+    build:
+      context: .
+      dockerfile: docker/ai.Dockerfile
+    container_name: dnu_waste_ai
+    restart: unless-stopped
+    environment:
+      AI_ALLOW_UNTRAINED_DEMO: "1"
+      AI_CONFIDENCE_THRESHOLD: "0.55"
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./ai/models:/app/ai/models
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    container_name: dnu_waste_web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      ai:
+        condition: service_started
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: campus_waste_db
+      DB_USER: waste_user
+      DB_PASS: waste_password
+      AI_SERVICE_URL: http://ai:8001
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web:/var/www/html
+
+volumes:
+  db_data:
