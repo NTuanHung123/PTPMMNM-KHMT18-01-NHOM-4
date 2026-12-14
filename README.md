@@ -12,10 +12,139 @@ Hệ thống cho phép người dùng chụp hoặc tải ảnh rác, AI nhận 
 | Cơ sở dữ liệu | MySQL hoặc PostgreSQL |
 | Dữ liệu huấn luyện | TACO (~1.500 ảnh, 60 loại rác, annotation chuẩn COCO) |
 
+## 1. Hướng Dẫn Cài Đặt
+
+Dưới đây là hướng dẫn cài đặt toàn bộ hệ thống trên hệ điều hành **Ubuntu**.
+
+### 1.1. Yêu cầu hệ thống
+
+- Hệ điều hành: Ubuntu 20.04 hoặc mới hơn
+- Python 3.8+ (khuyên dùng Python 3.10)
+- PHP 7.4+ (khuyên dùng PHP 8.0+)
+- Web server: Apache hoặc Nginx
+- Cơ sở dữ liệu: MySQL 5.7+ hoặc PostgreSQL 12+
+- Git
+- RAM tối thiểu: 4 GB (khuyên dùng 8 GB+ để huấn luyện AI)
+- DISK: ít nhất 10 GB trống
+
+### 1.2. Clone mã nguồn
+
+```bash
+git clone https://github.com/NTuanHung123/PTPMMNM-KHMT18-01-NHOM-4.git
+cd PTPMMNM-KHMT18-01-NHOM-4
+```
+
+### 1.3. Cài Python và môi trường ảo
+
+```bash
+sudo apt update
+sudo apt install python3 python3-pip python3-venv -y
+
+python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip
+
+pip install torch torchvision opencv-python numpy scikit-learn flask flask-cors
+# Nếu dùng FastAPI: pip install fastapi uvicorn
+```
+
+### 1.4. Cài PHP, Web server và Cơ sở dữ liệu
+
+**Cài PHP và Apache:**
+
+```bash
+sudo apt install apache2 php libapache2-mod-php php-mysql php-cli php-curl php-xml php-mbstring -y
+sudo systemctl enable apache2
+sudo systemctl start apache2
+```
+
+**Cài MySQL:**
+
+```bash
+sudo apt install mysql-server -y
+sudo mysql_secure_installation
+```
+
+Hoặc nếu dùng PostgreSQL:
+
+```bash
+sudo apt install postgresql postgresql-contrib -y
+```
+
+### 1.5. Cài đặt Cơ sở dữ liệu
+
+```bash
+sudo mysql -u root -p
+
+CREATE DATABASE trash_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'trash_user'@'localhost' IDENTIFIED BY 'mat_khau_cua_ban';
+GRANT ALL PRIVILEGES ON trash_db.* TO 'trash_user'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;
+```
+
+Nhập dữ liệu mẫu (nếu có file SQL):
+
+```bash
+mysql -u trash_user -p trash_db < db/schema.sql
+```
+
+### 1.6. Tải mô hình AI đã huấn luyện
+
+Tải file mô hình (ví dụ `model.pth` hoặc `model.h5`) và đặt vào thư mục `ai/models/`. Nếu chưa có mô hình, hãy làm theo **Giai đoạn 3: Huấn luyện mô hình AI** trong README để huấn luyện từ bộ dữ liệu TACO.
+
+### 1.7. Cấu hình ứng dụng Web (PHP)
+
+Sao chép mã nguồn web vào thư mục gốc của Apache:
+
+```bash
+sudo cp -r web/* /var/www/html/
+sudo chown -R www-data:www-data /var/www/html/
+sudo chmod -R 755 /var/www/html/
+```
+
+Chỉnh sửa file cấu hình kết nối CSDL trong `web/config.php` (hoặc tương ứng) theo thông tin MySQL/PostgreSQL bạn vừa cài.
+
+### 1.8. Chạy AI Service (Python)
+
+```bash
+source venv/bin/activate
+cd ai
+python app.py
+# Hoặc: python service.py
+```
+
+AI Service sẽ chạy tại `http://localhost:5000` (cổng mặc định).
+
+### 1.9. Truy cập ứng dụng
+
+Mở trình duyệt và truy cập:
+
+```
+http://localhost/
+```
+
+Hoặc nếu cấu hình domain: `http://ten-mien-cua-ban/`
+
+### 1.10. Kiểm tra cài đặt
+
+1. Truy cập trang chủ của ứng dụng Web.
+2. Chụp hoặc tải lên một ảnh rác.
+3. Chọn khu vực hiện tại trên sơ đồ trường.
+4. Hệ thống hiển thị: loại rác, hướng dẫn phân loại, thùng rác gần nhất và đường đi.
+
+Nếu không có kết quả, vui lòng kiểm tra:
+- AI Service đã chạy chưa (`python app.py` trong môi trường ảo).
+- Kết nối CSDL đã được cấu hình đúng chưa.
+- Các thư viện Python đã cài đầy đủ chưa.
+
+---
+
 ---
 
 ## Mục lục
 
+- [1. Hướng Dẫn Cài Đặt](#1-hướng-dẫn-cài-đặt)
 - [Ý tưởng và luồng hoạt động](#ý-tưởng-và-luồng-hoạt-động)
 - [Giai đoạn 0: Chốt phạm vi và kiến trúc](#giai-đoạn-0-chốt-phạm-vi-và-kiến-trúc)
 - [Giai đoạn 1: Chuẩn bị môi trường Ubuntu](#giai-đoạn-1-chuẩn-bị-môi-trường-ubuntu)
