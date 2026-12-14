@@ -146,6 +146,7 @@ Nếu không có kết quả, vui lòng kiểm tra:
 
 - [1. Hướng Dẫn Cài Đặt](#1-hướng-dẫn-cài-đặt)
 - [Ý tưởng và luồng hoạt động](#ý-tưởng-và-luồng-hoạt-động)
+- [Hướng dẫn cài đặt và chạy](#hướng-dẫn-cài-đặt-và-chạy)
 - [Giai đoạn 0: Chốt phạm vi và kiến trúc](#giai-đoạn-0-chốt-phạm-vi-và-kiến-trúc)
 - [Giai đoạn 1: Chuẩn bị môi trường Ubuntu](#giai-đoạn-1-chuẩn-bị-môi-trường-ubuntu)
 - [Giai đoạn 2: Xử lý dữ liệu TACO](#giai-đoạn-2-xử-lý-dữ-liệu-taco)
@@ -175,6 +176,93 @@ Người dùng --> Web (PHP) --> AI Service (Python) --> nhãn + nhóm rác
                   |
                   +--> CSDL (khu vực, thùng rác, đồ thị) --> thuật toán chỉ đường --> vẽ lên sơ đồ
 ```
+
+---
+
+## Hướng dẫn cài đặt và chạy
+
+### 1. Clone mã nguồn
+
+```bash
+git clone https://github.com/NTuanHung123/PTPMMNM-KHMT18-01-NHOM-4.git
+cd PTPMMNM-KHMT18-01-NHOM-4
+```
+
+### 2. Cách 1: Chạy nhanh bằng Docker Compose (Khuyên dùng)
+
+**Yêu cầu:** Đã cài Docker và Docker Compose.
+
+```bash
+docker compose up -d --build
+```
+
+Sau khi các container khởi động xong:
+- **Giao diện người dùng:** `http://localhost:8080`
+- **Trang quản trị:** `http://localhost:8080/admin/index.php` (mật khẩu mặc định `admin123`, có thể đổi qua biến môi trường `ADMIN_PASSWORD`)
+- **AI Service (FastAPI):** `http://localhost:8001`
+- **MySQL 8.0:** `localhost:3306` (database `campus_waste_db`, user `waste_user`, password `waste_password`)
+
+Dừng hệ thống khi không dùng:
+
+```bash
+docker compose down
+```
+
+### 3. Cách 2: Cài đặt trên Ubuntu Server (22.04 / 24.04)
+
+Repo có sẵn script cài đặt tự động Apache, PHP, MySQL, Python venv và khởi tạo database:
+
+```bash
+chmod +x deploy/ubuntu-setup.sh
+./deploy/ubuntu-setup.sh
+```
+
+Sau khi chạy script:
+1. Trỏ `DocumentRoot` của Apache về thư mục `web/` của dự án.
+2. Cài đặt service AI chạy nền bằng systemd:
+   ```bash
+   sudo cp deploy/waste-ai.service /etc/systemd/system/
+   # Chỉnh sửa WorkingDirectory và User trong /etc/systemd/system/waste-ai.service cho phù hợp
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now waste-ai
+   ```
+
+### 4. Cách 3: Chạy thủ công trên máy cá nhân (Windows / Linux)
+
+**Yêu cầu:** PHP >= 8.1 (có extension `pdo_mysql`, `curl`, `mbstring`, `fileinfo`), Python >= 3.10, và MySQL 8.0.
+
+1. **Khởi tạo cơ sở dữ liệu MySQL:**
+   Tạo database `campus_waste_db` và import lần lượt 2 file SQL:
+   ```sql
+   CREATE DATABASE IF NOT EXISTS campus_waste_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+   ```bash
+   mysql -u root -p campus_waste_db < database/migrations/001_init_schema.sql
+   mysql -u root -p campus_waste_db < database/seed/001_campus_4_classes.sql
+   ```
+
+2. **Chạy AI Service (Python / FastAPI):**
+   ```bash
+   python -m venv ai/.venv
+   # Linux/macOS: source ai/.venv/bin/activate
+   # Windows (PowerShell): .\ai\.venv\Scripts\Activate.ps1
+   pip install -r ai/requirements.txt
+
+   # Nếu chưa có file model đã huấn luyện, bật chế độ demo:
+   # Linux/macOS: export AI_ALLOW_UNTRAINED_DEMO=1
+   # Windows (PowerShell): $env:AI_ALLOW_UNTRAINED_DEMO="1"
+   uvicorn app:app --app-dir ai --host 127.0.0.1 --port 8001
+   ```
+
+3. **Chạy Web (PHP):**
+   Mở một terminal khác ở thư mục gốc dự án và chạy:
+   ```bash
+   php -S 127.0.0.1:8080 -t web
+   ```
+   Mở trình duyệt và truy cập `http://127.0.0.1:8080`.
+
+   *(Tùy chọn)* Cấu hình kết nối DB/AI qua biến môi trường nếu khác mặc định trong `web/config/database.php`:
+   `DB_HOST` (`127.0.0.1`), `DB_PORT` (`3306`), `DB_NAME` (`campus_waste_db`), `DB_USER` (`root`), `DB_PASS` (`""`), `AI_SERVICE_URL` (`http://127.0.0.1:8001`), `ADMIN_PASSWORD` (`admin123`).
 
 ---
 
