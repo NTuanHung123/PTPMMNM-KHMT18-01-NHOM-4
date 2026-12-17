@@ -1,0 +1,383 @@
+﻿{
+  "version": "1.1",
+  "description": "Mạng đường chính số hóa xấp xỉ từ ảnh sơ đồ Đại Nam 1152x864, dùng làm nền cho định tuyến.",
+  "source": {
+    "image_width": 1152,
+    "image_height": 864,
+    "coordinate_origin": "top_left",
+    "x_axis": "right",
+    "y_axis": "down",
+    "digitization": "manual_visual_digitization",
+    "image_file": "campus-map-base.webp"
+  },
+  "coordinate_system": {
+    "normalized_range": [
+      0,
+      1
+    ],
+    "formula": {
+      "x": "pixel_x / 1152",
+      "y": "pixel_y / 864"
+    }
+  },
+  "weight_definition": "Độ dài polyline theo pixel chia cho đường chéo ảnh; chỉ là khoảng cách tương đối, không phải mét.",
+  "nodes": [
+    {
+      "id": "N01",
+      "name": "Đầu trục đường phía tây (mép trên ảnh)",
+      "x": 0.086806,
+      "y": 0.0,
+      "pixel": {
+        "x": 100,
+        "y": 0
+      },
+      "type": "endpoint"
+    },
+    {
+      "id": "N02",
+      "name": "Nút giao trục phía tây với đường vào cổng chính",
+      "x": 0.086806,
+      "y": 0.304398,
+      "pixel": {
+        "x": 100,
+        "y": 263
+      },
+      "type": "gate"
+    },
+    {
+      "id": "N03",
+      "name": "Đầu trục đường phía tây (mép dưới ảnh)",
+      "x": 0.086806,
+      "y": 1.0,
+      "pixel": {
+        "x": 100,
+        "y": 864
+      },
+      "type": "endpoint"
+    },
+    {
+      "id": "N04",
+      "name": "Góc tây bắc mạng đường nội bộ",
+      "x": 0.171875,
+      "y": 0.092593,
+      "pixel": {
+        "x": 198,
+        "y": 80
+      },
+      "type": "junction"
+    },
+    {
+      "id": "N05",
+      "name": "Nút giao đường vào cổng với đường dọc phía tây",
+      "x": 0.171875,
+      "y": 0.304398,
+      "pixel": {
+        "x": 198,
+        "y": 263
+      },
+      "type": "junction"
+    },
+    {
+      "id": "N06",
+      "name": "Góc tây nam khu giảng đường",
+      "x": 0.171875,
+      "y": 0.494213,
+      "pixel": {
+        "x": 198,
+        "y": 427
+      },
+      "type": "junction"
+    },
+    {
+      "id": "N07",
+      "name": "Nút giao phía bắc trục dọc giữa",
+      "x": 0.447049,
+      "y": 0.092593,
+      "pixel": {
+        "x": 515,
+        "y": 80
+      },
+      "type": "junction"
+    },
+    {
+      "id": "N08",
+      "name": "Nút giao đường Giảng Hướng 1 với trục dọc giữa",
+      "x": 0.447049,
+      "y": 0.494213,
+      "pixel": {
+        "x": 515,
+        "y": 427
+      },
+      "type": "junction"
+    },
+    {
+      "id": "N09",
+      "name": "Góc tây nam vòng đường khu trung tâm",
+      "x": 0.447049,
+      "y": 0.78588,
+      "pixel": {
+        "x": 515,
+        "y": 679
+      },
+      "type": "junction"
+    },
+    {
+      "id": "N10",
+      "name": "Góc đông bắc vòng đường khu trung tâm",
+      "x": 0.712674,
+      "y": 0.092593,
+      "pixel": {
+        "x": 821,
+        "y": 80
+      },
+      "type": "junction"
+    },
+    {
+      "id": "N11",
+      "name": "Góc đông nam vòng đường khu trung tâm",
+      "x": 0.712674,
+      "y": 0.78588,
+      "pixel": {
+        "x": 821,
+        "y": 679
+      },
+      "type": "junction"
+    }
+  ],
+  "edges": [
+    {
+      "id": "R01",
+      "name": "Trục đường phía tây – đoạn phía bắc",
+      "from": "N01",
+      "to": "N02",
+      "direction": "both",
+      "weight": 0.182639,
+      "length_px": 263.0,
+      "geometry": [
+        {
+          "x": 0.086806,
+          "y": 0.0
+        },
+        {
+          "x": 0.086806,
+          "y": 0.304398
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "Trục đường phía tây – đoạn phía nam",
+      "from": "N02",
+      "to": "N03",
+      "direction": "both",
+      "weight": 0.417361,
+      "length_px": 601.0,
+      "geometry": [
+        {
+          "x": 0.086806,
+          "y": 0.304398
+        },
+        {
+          "x": 0.086806,
+          "y": 1.0
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "Đường nhánh từ trục phía tây vào cổng chính",
+      "from": "N02",
+      "to": "N05",
+      "direction": "both",
+      "weight": 0.068056,
+      "length_px": 98.0,
+      "geometry": [
+        {
+          "x": 0.086806,
+          "y": 0.304398
+        },
+        {
+          "x": 0.171875,
+          "y": 0.304398
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "Đường dọc phía tây khu giảng đường – đoạn trên",
+      "from": "N04",
+      "to": "N05",
+      "direction": "both",
+      "weight": 0.127083,
+      "length_px": 183.0,
+      "geometry": [
+        {
+          "x": 0.171875,
+          "y": 0.092593
+        },
+        {
+          "x": 0.171875,
+          "y": 0.304398
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "Đường dọc phía tây khu giảng đường – đoạn dưới",
+      "from": "N05",
+      "to": "N06",
+      "direction": "both",
+      "weight": 0.113889,
+      "length_px": 164.0,
+      "geometry": [
+        {
+          "x": 0.171875,
+          "y": 0.304398
+        },
+        {
+          "x": 0.171875,
+          "y": 0.494213
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "name": "Đường Phượng Vĩ – đoạn phía tây",
+      "from": "N04",
+      "to": "N07",
+      "direction": "both",
+      "weight": 0.220139,
+      "length_px": 317.0,
+      "geometry": [
+        {
+          "x": 0.171875,
+          "y": 0.092593
+        },
+        {
+          "x": 0.447049,
+          "y": 0.092593
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "name": "Đường Phượng Vĩ – đoạn phía đông",
+      "from": "N07",
+      "to": "N10",
+      "direction": "both",
+      "weight": 0.2125,
+      "length_px": 306.0,
+      "geometry": [
+        {
+          "x": 0.447049,
+          "y": 0.092593
+        },
+        {
+          "x": 0.712674,
+          "y": 0.092593
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "name": "Trục dọc giữa – đoạn phía bắc",
+      "from": "N07",
+      "to": "N08",
+      "direction": "both",
+      "weight": 0.240972,
+      "length_px": 347.0,
+      "geometry": [
+        {
+          "x": 0.447049,
+          "y": 0.092593
+        },
+        {
+          "x": 0.447049,
+          "y": 0.494213
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "name": "Đường Bằng Lăng – đoạn phía nam",
+      "from": "N08",
+      "to": "N09",
+      "direction": "both",
+      "weight": 0.175,
+      "length_px": 252.0,
+      "geometry": [
+        {
+          "x": 0.447049,
+          "y": 0.494213
+        },
+        {
+          "x": 0.447049,
+          "y": 0.78588
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "name": "Đường Giảng Hướng 1",
+      "from": "N06",
+      "to": "N08",
+      "direction": "both",
+      "weight": 0.220139,
+      "length_px": 317.0,
+      "geometry": [
+        {
+          "x": 0.171875,
+          "y": 0.494213
+        },
+        {
+          "x": 0.447049,
+          "y": 0.494213
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "name": "Đường Giảng Hướng 2",
+      "from": "N10",
+      "to": "N11",
+      "direction": "both",
+      "weight": 0.415972,
+      "length_px": 599.0,
+      "geometry": [
+        {
+          "x": 0.712674,
+          "y": 0.092593
+        },
+        {
+          "x": 0.712674,
+          "y": 0.78588
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "name": "Đường Bồ Đề",
+      "from": "N09",
+      "to": "N11",
+      "direction": "both",
+      "weight": 0.2125,
+      "length_px": 306.0,
+      "geometry": [
+        {
+          "x": 0.447049,
+          "y": 0.78588
+        },
+        {
+          "x": 0.712674,
+          "y": 0.78588
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Tọa độ là ước lượng theo tim đường nhìn thấy trên ảnh, chưa phải đo đạc GPS hoặc bản đồ địa chính.",
+    "Chỉ số hóa mạng đường chính nhìn thấy rõ: trục phía tây, đường vào cổng, đường Phượng Vĩ, Giảng Hướng 1, Giảng Hướng 2, Bằng Lăng và Bồ Đề.",
+    "Không tự tạo đường nối tới Z17, Z18 hoặc khu Z15-Z16 vì ảnh không thể hiện rõ tuyến đường kết nối.",
+    "Mọi cạnh đều mặc định hai chiều theo yêu cầu."
+  ]
+}

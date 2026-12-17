@@ -1,0 +1,96 @@
+﻿{
+    "version": "1.0",
+    "source": "So do mo phong khuon vien Dai Nam",
+    "areas": [
+        {
+            "id": "Z1",
+            "name": "Toa Hieu bo",
+            "bin_id": "B01"
+        },
+        {
+            "id": "Z2",
+            "name": "Toa Giang duong 1",
+            "bin_id": "B02"
+        },
+        {
+            "id": "Z3",
+            "name": "Quang truong",
+            "bin_id": "B03"
+        },
+        {
+            "id": "Z4",
+            "name": "Toa Giang duong 2",
+            "bin_id": "B04"
+        },
+        {
+            "id": "Z5",
+            "name": "Toa Khoi nghiep",
+            "bin_id": "B05"
+        },
+        {
+            "id": "Z6",
+            "name": "Cong chinh",
+            "bin_id": "B06"
+        },
+        {
+            "id": "Z7",
+            "name": "San bong chuyen",
+            "bin_id": "B07"
+        },
+        {
+            "id": "Z8",
+            "name": "KTX khoi A",
+            "bin_id": "B08"
+        },
+        {
+            "id": "Z9",
+            "name": "Canteen",
+            "bin_id": "B09"
+        },
+        {
+            "id": "Z10",
+            "name": "KTX khoi B va A13",
+            "bin_id": "B10"
+        },
+        {
+            "id": "Z11",
+            "name": "Khu thuc hanh Duoc 2",
+            "bin_id": "B11"
+        },
+        {
+            "id": "Z12",
+            "name": "Nha xe sinh vien trong",
+            "bin_id": "B12"
+        },
+        {
+            "id": "Z13",
+            "name": "Trung tam GDTC va Duoc 1",
+            "bin_id": "B13"
+        },
+        {
+            "id": "Z14",
+            "name": "Thao truong",
+            "bin_id": "B14"
+        },
+        {
+            "id": "Z15",
+            "name": "Khu thuc hanh Dieu duong",
+            "bin_id": "B15"
+        },
+        {
+            "id": "Z16",
+            "name": "Khu the thao",
+            "bin_id": "B16"
+        },
+        {
+            "id": "Z17",
+            "name": "KTX sinh vien 15 tang",
+            "bin_id": "B17"
+        },
+        {
+            "id": "Z18",
+            "name": "Nha xe sinh vien ngoai",
+            "bin_id": "B18"
+        }
+    ]
+}

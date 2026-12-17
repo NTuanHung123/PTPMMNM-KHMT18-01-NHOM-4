@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân tích ảnh rác đa vật thể &amp; Chỉ đường theo tọa độ — ĐH Đại Nam</title>
+  <link rel="stylesheet" href="/assets/inspector.css">
+  <link rel="stylesheet" href="/assets/campus_map.css">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand { font-weight: 700; color: var(--primary); font-size: 17px; }
+    .nav { display: flex; gap: 10px; font-size: 14px; }
+    .nav a {
+      text-decoration: none;
+      color: #334155;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #f8fafc;
+    }
+    .nav a.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #f0fdfa;
+      font-weight: 600;
+    }
+    .main {
+      max-width: 1120px;
+      margin: 22px auto 56px;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    h2 { font-size: 17px; margin: 0 0 10px; }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .muted { color: var(--muted); font-size: 13.5px; }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .drop-inline {
+      flex: 1 1 280px;
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 11px 16px;
+      background: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .drop-inline:hover, .drop-inline.dragover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+    .btn {
+      padding: 11px 15px;
+      border: 0;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) { background: #f0fdfa; }
+    .btn-stop {
+      background: #b91c1c;
+      color: #fff;
+      border: 1.5px solid #b91c1c;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .status-line {
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--primary);
+      display: none;
+    }
+
+    .iframes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 12px;
+    }
+    @media (max-width: 760px) {
+      .iframes-grid { grid-template-columns: 1fr; }
+    }
+    iframe {
+      width: 100%;
+      height: 265px;
+      border: 0;
+      display: block;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">♻️ Nhận diện &amp; Phân tích Rác thải Đa vật thể (TACO AI)</div>
+      <div class="nav">
+        <a href="/">Trang chủ nhận diện</a>
+        <a href="/embed_demo.html" class="active">Phân tích Mask/Box &amp; Thẻ nhúng</a>
+        <a href="/admin/index.php">Quản trị quy tắc</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- Thanh thêm ảnh thủ công hoặc tự động -->
+    <div class="card">
+      <h1>Nhập Ảnh rác &amp; Tọa độ vị trí để phân loại và chỉ đường</h1>
+      <p class="muted" style="margin-top:0;margin-bottom:14px;">
+        Tải ảnh rác kèm <strong>tọa độ <code>(X, Y)</code> đang đứng</strong> (hoặc chấm trực tiếp lên sơ đồ trường bên dưới) để hệ thống khoanh vùng <strong>Mask/Box</strong>, tìm <strong>thùng rác khả dụng gần nhất</strong> (tự né thùng đầy/bảo trì) và vẽ đường đi.
+      </p>
+
+      <div class="controls-bar">
+        <div class="drop-inline" id="dropzone" onclick="document.getElementById('fileInput').click()">
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" style="display:none">
+          <div>
+            <div style="font-weight:700;color:#0f766e;font-size:14px;">📁 Chọn ảnh rác từ máy (hoặc kéo thả)</div>
+            <div class="muted" style="font-size:12px;">Hỗ trợ ảnh chụp mới bất kỳ hoặc ảnh TACO</div>
+          </div>
+          <span style="font-size:12px;padding:5px 10px;border-radius:6px;background:#e2e8f0;font-weight:600;color:#334155;">Chọn ảnh...</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid #cbd5e1;padding:7px 10px;border-radius:10px;">
+          <span style="font-size:12.5px;font-weight:700;color:#334155;">📍 Tọa độ:</span>
+          <input type="number" id="topCoordX" value="736" min="0" max="1152" step="any" title="Tọa độ X (0-1152 hoặc 0-1)" style="width:74px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit;font-size:13px;" placeholder="X">
+          <input type="number" id="topCoordY" value="175" min="0" max="864" step="any" title="Tọa độ Y (0-864 hoặc 0-1)" style="width:74px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit;font-size:13px;" placeholder="Y">
+          <button type="button" class="btn" id="topApplyCoordBtn" style="padding:7px 11px;font-size:13px;">Định vị</button>
+        </div>
+
+        <button type="button" class="btn" id="autoOnceBtn">🎲 Tự thêm ảnh &amp; Phân loại</button>
+        <button type="button" class="btn btn-outline" id="autoLoopBtn">▶️ Tự động (5s)</button>
+      </div>
+
+      <div class="preset-chips">
+        <span class="muted">Xem nhanh ảnh mẫu đa vật thể:</span>
+        <button type="button" class="chip" onclick="loadTacoScene(1208)">Ảnh #1208 (11 vật thể — Vỉa hè)</button>
+        <button type="button" class="chip" onclick="loadTacoScene(12)">Ảnh #12 (10 vật thể — Chai &amp; Hộp)</button>
+        <button type="button" class="chip" onclick="loadTacoScene(11)">Ảnh #11 (6 vật thể — Lon &amp; Carton)</button>
+        <button type="button" class="chip" onclick="loadTacoScene(23)">Ảnh #23 (4 vật thể — Bình xịt &amp; Chai)</button>
+        <button type="button" class="chip" onclick="loadTacoScene(54)">Ảnh #54 (3 vật thể — Bao bì &amp; Giấy)</button>
+      </div>
+
+      <div class="status-line" id="statusLine"></div>
+    </div>
+
+    <!-- Bảng Dark Inspector (Mask + Box + Thống kê + Danh sách vật thể) -->
+    <div id="inspectorMount"></div>
+
+    <!-- Sơ đồ trường ĐH Đại Nam: Nhập/Chấm tọa độ & Chỉ đường Dijkstra (tự né thùng đầy/bảo trì) -->
+    <div id="campusRouteMount"></div>
+
+    <!-- Thẻ hướng dẫn thùng rác tại trường tự động cập nhật theo vật thể đang chọn -->
+    <div class="card">
+      <h2>Thẻ hướng dẫn thùng rác tương ứng tại trường (<code id="activeGroupCode">rac_con_lai</code> — <span id="activeItemLabel">Ly giấy</span>)</h2>
+      <p class="muted" style="margin:0;">
+        Bấm vào bất kỳ vật thể hoặc nhóm xử lý rác nào ở bảng trên để cập nhật ngay thẻ hướng dẫn thùng cần bỏ tại từng khu vực:
+      </p>
+
+      <div class="iframes-grid">
+        <div>
+          <h3 style="font-size:15px;margin:0;">📍 Tại Tòa nhà A (<code>location_id=1</code>)</h3>
+          <iframe id="cardLoc1" src="/api/guide_card.php?location_id=1&amp;waste_group=rac_con_lai" title="Hướng dẫn Tòa A"></iframe>
+        </div>
+        <div>
+          <h3 style="font-size:15px;margin:0;">📍 Tại Căng tin Đại Nam (<code>location_id=2</code>)</h3>
+          <iframe id="cardLoc2" src="/api/guide_card.php?location_id=2&amp;waste_group=rac_con_lai" title="Hướng dẫn Căng tin"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/inspector.js"></script>
+  <script src="/assets/campus_map.js"></script>
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const dropzone = document.getElementById('dropzone');
+    const autoOnceBtn = document.getElementById('autoOnceBtn');
+    const autoLoopBtn = document.getElementById('autoLoopBtn');
+    const statusLine = document.getElementById('statusLine');
+    const activeGroupCode = document.getElementById('activeGroupCode');
+    const activeItemLabel = document.getElementById('activeItemLabel');
+    const cardLoc1 = document.getElementById('cardLoc1');
+    const cardLoc2 = document.getElementById('cardLoc2');
+    const topCoordX = document.getElementById('topCoordX');
+    const topCoordY = document.getElementById('topCoordY');
+    const topApplyCoordBtn = document.getElementById('topApplyCoordBtn');
+
+    let autoTimer = null;
+    let isBusy = false;
+
+    const campusRouter = new CampusRouteWidget(document.getElementById('campusRouteMount'), {
+      initialX: 736,
+      initialY: 175,
+      initialWasteGroup: 'rac_con_lai',
+      initialWasteLabel: 'Ly giấy',
+    });
+
+    // Đồng bộ 2 chiều giữa ô tọa độ trên cùng và bản đồ sơ đồ trường bên dưới
+    const origSetCoords = campusRouter.setCoordinates.bind(campusRouter);
+    campusRouter.setCoordinates = (x, y, autoFetch = true) => {
+      topCoordX.value = String(x);
+      topCoordY.value = String(y);
+      origSetCoords(x, y, autoFetch);
+    };
+
+    topApplyCoordBtn.addEventListener('click', () => {
+      const x = parseFloat(topCoordX.value);
+      const y = parseFloat(topCoordY.value);
+      if (!Number.isNaN(x) && !Number.isNaN(y)) {
+        campusRouter.setCoordinates(x, y, true);
+        document.getElementById('campusRouteMount').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+    [topCoordX, topCoordY].forEach((inp) => {
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          topApplyCoordBtn.click();
+        }
+      });
+    });
+
+    function updateGuideCards(wasteGroup, itemLabel) {
+      const wg = wasteGroup || 'rac_con_lai';
+      activeGroupCode.textContent = wg;
+      if (itemLabel) {
+        activeItemLabel.textContent = itemLabel;
+      }
+      const enc = encodeURIComponent(wg);
+      cardLoc1.src = `/api/guide_card.php?location_id=1&waste_group=${enc}`;
+      cardLoc2.src = `/api/guide_card.php?location_id=2&waste_group=${enc}`;
+      campusRouter.setWasteTarget(wg, itemLabel || wg);
+    }
+
+    const inspector = new TacoInspectorWidget(document.getElementById('inspectorMount'), {
+      onSelectWasteGroup: (wg, label) => updateGuideCards(wg, label),
+      onClose: () => stopAutoLoop(),
+    });
+
+    function showStatus(msg, isError = false) {
+      statusLine.style.display = msg ? 'block' : 'none';
+      statusLine.style.color = isError ? '#b91c1c' : '#0f766e';
+      statusLine.textContent = msg;
+    }
+
+    async function loadTacoScene(tacoId = null) {
+      if (isBusy) return;
+      isBusy = true;
+      autoOnceBtn.disabled = true;
+      showStatus(tacoId ? `⏳ Đang nạp Ảnh #${tacoId}...` : '⏳ Hệ thống đang tự động chọn ảnh TACO và phân tích vùng rác...');
+
+      try {
+        const url = tacoId ? `/api/random_taco.php?taco_id=${encodeURIComponent(tacoId)}` : '/api/random_taco.php';
+        const res = await fetch(url);
+        const json = await res.json();
+        if (!json.ok) {
+          throw new Error(json.error?.message || 'Không lấy được ảnh TACO.');
+        }
+        const d = json.data;
+        inspector.render(d.image_url, d.analysis);
+        updateGuideCards(d.analysis.dominant_waste_group, d.analysis.dominant_waste_label);
+        showStatus('');
+      } catch (err) {
+        showStatus('❌ ' + err.message, true);
+      } finally {
+        isBusy = false;
+        autoOnceBtn.disabled = false;
+      }
+    }
+
+    async function analyzeUploadedFile(file) {
+      if (isBusy) return;
+      isBusy = true;
+      autoOnceBtn.disabled = true;
+      showStatus(`🔍 Đang khoanh vùng vật thể (Mask/Box) và phân loại ảnh "${file.name}"...`);
+
+      const localPreviewUrl = URL.createObjectURL(file);
+      const fd = new FormData();
+      fd.append('location_id', '1');
+      fd.append('image', file);
+
+      try {
+        const res = await fetch('/api/analyze.php', { method: 'POST', body: fd });
+        const json = await res.json();
+        if (!json.ok) {
+          throw new Error(json.error?.message || 'Phân tích ảnh thất bại.');
+        }
+        const analysis = json.data.analysis;
+        inspector.render(localPreviewUrl, analysis);
+        updateGuideCards(analysis.dominant_waste_group, analysis.dominant_waste_label);
+        showStatus('');
+      } catch (err) {
+        showStatus('❌ ' + err.message, true);
+      } finally {
+        isBusy = false;
+        autoOnceBtn.disabled = false;
+      }
+    }
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files && fileInput.files[0]) {
+        stopAutoLoop();
+        analyzeUploadedFile(fileInput.files[0]);
+        fileInput.value = '';
+      }
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        stopAutoLoop();
+        analyzeUploadedFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    function stopAutoLoop() {
+      if (autoTimer !== null) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        autoLoopBtn.className = 'btn btn-outline';
+        autoLoopBtn.textContent = '▶️ Tự động liên tục (5s)';
+      }
+    }
+
+    autoOnceBtn.addEventListener('click', () => {
+      stopAutoLoop();
+      loadTacoScene(null);
+    });
+
+    autoLoopBtn.addEventListener('click', () => {
+      if (autoTimer !== null) {
+        stopAutoLoop();
+      } else {
+        autoLoopBtn.className = 'btn btn-stop';
+        autoLoopBtn.textContent = '⏹️ Dừng tự động';
+        loadTacoScene(null);
+        autoTimer = setInterval(() => loadTacoScene(null), 5000);
+      }
+    });
+
+    // Mở sẵn Ảnh #1208 ngay khi vào trang để trải nghiệm trực quan tức thì
+    loadTacoScene(1208);
+  </script>
+</body>
+</html>

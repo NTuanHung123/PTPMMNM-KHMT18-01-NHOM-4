@@ -1,0 +1,186 @@
+﻿{
+    "version": "1.0",
+    "source": "Bang phan khu va loai thung tren so do mo phong",
+    "waste_types": {
+        "tai_che": "Rac tai che",
+        "huu_co": "Rac huu co",
+        "nguy_hai": "Rac nguy hai va y te",
+        "rac_con_lai": "Rac con lai"
+    },
+    "bins": [
+        {
+            "id": "B01",
+            "location_id": "Z1",
+            "waste_types": [
+                "tai_che",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B02",
+            "location_id": "Z2",
+            "waste_types": [
+                "tai_che",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B03",
+            "location_id": "Z3",
+            "waste_types": [
+                "tai_che",
+                "huu_co",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B04",
+            "location_id": "Z4",
+            "waste_types": [
+                "tai_che",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B05",
+            "location_id": "Z5",
+            "waste_types": [
+                "tai_che",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B06",
+            "location_id": "Z6",
+            "waste_types": [
+                "tai_che",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B07",
+            "location_id": "Z7",
+            "waste_types": [
+                "tai_che",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B08",
+            "location_id": "Z8",
+            "waste_types": [
+                "tai_che",
+                "huu_co",
+                "nguy_hai",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B09",
+            "location_id": "Z9",
+            "waste_types": [
+                "tai_che",
+                "huu_co",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B10",
+            "location_id": "Z10",
+            "waste_types": [
+                "tai_che",
+                "huu_co",
+                "nguy_hai",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B11",
+            "location_id": "Z11",
+            "waste_types": [
+                "tai_che",
+                "nguy_hai",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B12",
+            "location_id": "Z12",
+            "waste_types": [
+                "tai_che",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B13",
+            "location_id": "Z13",
+            "waste_types": [
+                "tai_che",
+                "nguy_hai",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B14",
+            "location_id": "Z14",
+            "waste_types": [
+                "tai_che",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B15",
+            "location_id": "Z15",
+            "waste_types": [
+                "tai_che",
+                "nguy_hai",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B16",
+            "location_id": "Z16",
+            "waste_types": [
+                "tai_che",
+                "huu_co",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B17",
+            "location_id": "Z17",
+            "waste_types": [
+                "tai_che",
+                "huu_co",
+                "nguy_hai",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        },
+        {
+            "id": "B18",
+            "location_id": "Z18",
+            "waste_types": [
+                "tai_che",
+                "rac_con_lai"
+            ],
+            "status": "active"
+        }
+    ]
+}
