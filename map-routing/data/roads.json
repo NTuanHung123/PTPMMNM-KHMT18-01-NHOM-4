@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "description": "Mạng đường chính số hóa xấp xỉ từ ảnh sơ đồ Đại Nam 1152x864, dùng làm nền cho định tuyến.",
   "source": {
     "image_width": 1152,
@@ -375,9 +375,146 @@
     }
   ],
   "limitations": [
-    "Tọa độ là ước lượng theo tim đường nhìn thấy trên ảnh, chưa phải đo đạc GPS hoặc bản đồ địa chính.",
-    "Chỉ số hóa mạng đường chính nhìn thấy rõ: trục phía tây, đường vào cổng, đường Phượng Vĩ, Giảng Hướng 1, Giảng Hướng 2, Bằng Lăng và Bồ Đề.",
-    "Không tự tạo đường nối tới Z17, Z18 hoặc khu Z15-Z16 vì ảnh không thể hiện rõ tuyến đường kết nối.",
-    "Mọi cạnh đều mặc định hai chiều theo yêu cầu."
+    "Các nút (node) và cạnh đường (edge) được số hóa thủ công, chỉ là dữ liệu ước lượng từ ảnh campus-map-base.webp, không phải dữ liệu GPS hoặc dữ liệu đường đã được khảo sát.",
+    "11 nút (node) và 12 cạnh đường (edge) hiện có chỉ mô tả mạng lưới đường chính nhìn thấy trên sơ đồ.",
+    "Các đoạn nối từ thùng rác tới đường là những đoạn thẳng được mô phỏng để kết nối với cạnh đường gần nhất; chúng chưa được xác minh là lối đi bộ thực tế.",
+    "Trên sơ đồ được cung cấp, hai khu vực phía đông Z17 và Z18 nằm tách biệt về mặt không gian so với mạng đường chính; vì vậy, các đoạn nối tiếp cận tại đây chỉ mang tính giả định và cần được kiểm tra thêm.",
+    "Z15 và Z16 nằm ngay phía nam ranh giới mạng đường hiện tại; các đoạn nối tới hai khu vực này mới chỉ là phương án tạm thời.",
+    "Tất cả các cạnh đường hiện tại vẫn được xem là hai chiều, giống như dữ liệu nguồn.",
+    "Không được hiểu trọng số đã chuẩn hóa là đơn vị mét hoặc thời gian đi bộ thực tế."
+  ],
+  "access_model": {
+    "edge_projection": "Điểm tiếp cận của thùng rác có thể nằm giữa một cạnh đường. position_ratio là tỷ lệ vị trí được đo theo chiều từ edge.from đến edge.to.",
+    "connector_weight": "Chiều dài đoạn nối (pixel) / độ dài đường chéo ảnh (pixel).",
+    "routing_instruction": "Trước khi chạy Dijkstra, cần chia cạnh đường được tham chiếu tại từng giá trị position_ratio khác nhau hoặc tạo nút tiếp cận ảo. Khi tính đường đi, phải cộng thêm connector_weight cho đoạn nối giữa biểu tượng thùng rác và điểm được chiếu lên cạnh đường.",
+    "weight_units": "Khoảng cách pixel đã chuẩn hóa, không phải mét. Tất cả trọng số tuyến đường chỉ mang ý nghĩa tương đối."
+  },
+  "bin_access_index": [
+    {
+      "bin_id": "B01",
+      "edge_id": "R04",
+      "position_ratio": 0.79235,
+      "connector_length_px": 78.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B02",
+      "edge_id": "R08",
+      "position_ratio": 0.216138,
+      "connector_length_px": 4.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B03",
+      "edge_id": "R08",
+      "position_ratio": 0.561959,
+      "connector_length_px": 87.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B04",
+      "edge_id": "R08",
+      "position_ratio": 0.783861,
+      "connector_length_px": 4.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B05",
+      "edge_id": "R10",
+      "position_ratio": 0.246056,
+      "connector_length_px": 77.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B06",
+      "edge_id": "R03",
+      "position_ratio": 0.734692,
+      "connector_length_px": 3.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B07",
+      "edge_id": "R08",
+      "position_ratio": 0.285302,
+      "connector_length_px": 79.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B08",
+      "edge_id": "R08",
+      "position_ratio": 0.613832,
+      "connector_length_px": 79.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B09",
+      "edge_id": "R07",
+      "position_ratio": 0.7549,
+      "connector_length_px": 66.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B10",
+      "edge_id": "R11",
+      "position_ratio": 0.509181,
+      "connector_length_px": 105.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B11",
+      "edge_id": "R09",
+      "position_ratio": 0.107143,
+      "connector_length_px": 79.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B12",
+      "edge_id": "R09",
+      "position_ratio": 0.333333,
+      "connector_length_px": 79.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B13",
+      "edge_id": "R11",
+      "position_ratio": 0.741235,
+      "connector_length_px": 90.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B14",
+      "edge_id": "R12",
+      "position_ratio": 0.506534,
+      "connector_length_px": 74.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B15",
+      "edge_id": "R09",
+      "position_ratio": 1.0,
+      "connector_length_px": 138.8,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B16",
+      "edge_id": "R12",
+      "position_ratio": 0.705881,
+      "connector_length_px": 135.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B17",
+      "edge_id": "R11",
+      "position_ratio": 0.684474,
+      "connector_length_px": 176.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    },
+    {
+      "bin_id": "B18",
+      "edge_id": "R11",
+      "position_ratio": 0.237061,
+      "connector_length_px": 166.0,
+      "status": "modeled_nearest_walkway_pending_field_confirmation"
+    }
   ]
 }

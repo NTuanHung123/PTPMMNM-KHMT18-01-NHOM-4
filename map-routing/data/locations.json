@@ -1,96 +1,345 @@
 {
-    "version": "1.0",
-    "source": "So do mo phong khuon vien Dai Nam",
-    "areas": [
-        {
-            "id": "Z1",
-            "name": "Toa Hieu bo",
-            "bin_id": "B01"
+  "version": "1.1",
+  "source": "Sơ đồ mô phỏng khuôn viên Đại Nam",
+  "areas": [
+    {
+      "id": "Z1",
+      "name": "Tòa Hiệu bộ",
+      "bin_id": "B01",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B01",
+        "edge_id": "R04",
+        "position_ratio": 0.79235,
+        "access_point": {
+          "pixel_x": 198.0,
+          "pixel_y": 225.0,
+          "x": 0.171875,
+          "y": 0.260417
         },
-        {
-            "id": "Z2",
-            "name": "Toa Giang duong 1",
-            "bin_id": "B02"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z2",
+      "name": "Tòa Giảng đường 1",
+      "bin_id": "B02",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B02",
+        "edge_id": "R08",
+        "position_ratio": 0.216138,
+        "access_point": {
+          "pixel_x": 515.0,
+          "pixel_y": 155.0,
+          "x": 0.447049,
+          "y": 0.179398
         },
-        {
-            "id": "Z3",
-            "name": "Quang truong",
-            "bin_id": "B03"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z3",
+      "name": "Quảng trường",
+      "bin_id": "B03",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B03",
+        "edge_id": "R08",
+        "position_ratio": 0.561959,
+        "access_point": {
+          "pixel_x": 515.0,
+          "pixel_y": 275.0,
+          "x": 0.447049,
+          "y": 0.318287
         },
-        {
-            "id": "Z4",
-            "name": "Toa Giang duong 2",
-            "bin_id": "B04"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z4",
+      "name": "Tòa Giảng đường 2",
+      "bin_id": "B04",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B04",
+        "edge_id": "R08",
+        "position_ratio": 0.783861,
+        "access_point": {
+          "pixel_x": 515.0,
+          "pixel_y": 352.0,
+          "x": 0.447049,
+          "y": 0.407407
         },
-        {
-            "id": "Z5",
-            "name": "Toa Khoi nghiep",
-            "bin_id": "B05"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z5",
+      "name": "Tòa Khởi nghiệp",
+      "bin_id": "B05",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B05",
+        "edge_id": "R10",
+        "position_ratio": 0.246056,
+        "access_point": {
+          "pixel_x": 276.0,
+          "pixel_y": 427.0,
+          "x": 0.239583,
+          "y": 0.494213
         },
-        {
-            "id": "Z6",
-            "name": "Cong chinh",
-            "bin_id": "B06"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z6",
+      "name": "Cổng chính",
+      "bin_id": "B06",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B06",
+        "edge_id": "R03",
+        "position_ratio": 0.734692,
+        "access_point": {
+          "pixel_x": 172.0,
+          "pixel_y": 263.0,
+          "x": 0.149306,
+          "y": 0.304398
         },
-        {
-            "id": "Z7",
-            "name": "San bong chuyen",
-            "bin_id": "B07"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z7",
+      "name": "Sân bóng chuyền",
+      "bin_id": "B07",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B07",
+        "edge_id": "R08",
+        "position_ratio": 0.285302,
+        "access_point": {
+          "pixel_x": 515.0,
+          "pixel_y": 179.0,
+          "x": 0.447049,
+          "y": 0.207176
         },
-        {
-            "id": "Z8",
-            "name": "KTX khoi A",
-            "bin_id": "B08"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z8",
+      "name": "Ký túc xá khối A",
+      "bin_id": "B08",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B08",
+        "edge_id": "R08",
+        "position_ratio": 0.613832,
+        "access_point": {
+          "pixel_x": 515.0,
+          "pixel_y": 293.0,
+          "x": 0.447049,
+          "y": 0.33912
         },
-        {
-            "id": "Z9",
-            "name": "Canteen",
-            "bin_id": "B09"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z9",
+      "name": "Canteen",
+      "bin_id": "B09",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B09",
+        "edge_id": "R07",
+        "position_ratio": 0.7549,
+        "access_point": {
+          "pixel_x": 746.0,
+          "pixel_y": 80.0,
+          "x": 0.647569,
+          "y": 0.092593
         },
-        {
-            "id": "Z10",
-            "name": "KTX khoi B va A13",
-            "bin_id": "B10"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z10",
+      "name": "Ký túc xá khối B và A13",
+      "bin_id": "B10",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B10",
+        "edge_id": "R11",
+        "position_ratio": 0.509181,
+        "access_point": {
+          "pixel_x": 821.0,
+          "pixel_y": 385.0,
+          "x": 0.712674,
+          "y": 0.445602
         },
-        {
-            "id": "Z11",
-            "name": "Khu thuc hanh Duoc 2",
-            "bin_id": "B11"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z11",
+      "name": "Khu thực hành Dược 2",
+      "bin_id": "B11",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B11",
+        "edge_id": "R09",
+        "position_ratio": 0.107143,
+        "access_point": {
+          "pixel_x": 515.0,
+          "pixel_y": 454.0,
+          "x": 0.447049,
+          "y": 0.525463
         },
-        {
-            "id": "Z12",
-            "name": "Nha xe sinh vien trong",
-            "bin_id": "B12"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z12",
+      "name": "Nhà xe sinh viên trong",
+      "bin_id": "B12",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B12",
+        "edge_id": "R09",
+        "position_ratio": 0.333333,
+        "access_point": {
+          "pixel_x": 515.0,
+          "pixel_y": 511.0,
+          "x": 0.447049,
+          "y": 0.591435
         },
-        {
-            "id": "Z13",
-            "name": "Trung tam GDTC va Duoc 1",
-            "bin_id": "B13"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z13",
+      "name": "Trung tâm Giáo dục thể chất và Dược 1",
+      "bin_id": "B13",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B13",
+        "edge_id": "R11",
+        "position_ratio": 0.741235,
+        "access_point": {
+          "pixel_x": 821.0,
+          "pixel_y": 524.0,
+          "x": 0.712674,
+          "y": 0.606481
         },
-        {
-            "id": "Z14",
-            "name": "Thao truong",
-            "bin_id": "B14"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z14",
+      "name": "Thao trường",
+      "bin_id": "B14",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B14",
+        "edge_id": "R12",
+        "position_ratio": 0.506534,
+        "access_point": {
+          "pixel_x": 670.0,
+          "pixel_y": 679.0,
+          "x": 0.581597,
+          "y": 0.78588
         },
-        {
-            "id": "Z15",
-            "name": "Khu thuc hanh Dieu duong",
-            "bin_id": "B15"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z15",
+      "name": "Khu thực hành Điều dưỡng",
+      "bin_id": "B15",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B15",
+        "edge_id": "R09",
+        "position_ratio": 1.0,
+        "access_point": {
+          "pixel_x": 515.0,
+          "pixel_y": 679.0,
+          "x": 0.447049,
+          "y": 0.78588
         },
-        {
-            "id": "Z16",
-            "name": "Khu the thao",
-            "bin_id": "B16"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z16",
+      "name": "Khu thể thao",
+      "bin_id": "B16",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B16",
+        "edge_id": "R12",
+        "position_ratio": 0.705881,
+        "access_point": {
+          "pixel_x": 731.0,
+          "pixel_y": 679.0,
+          "x": 0.634549,
+          "y": 0.78588
         },
-        {
-            "id": "Z17",
-            "name": "KTX sinh vien 15 tang",
-            "bin_id": "B17"
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z17",
+      "name": "Ký túc xá sinh viên 15 tầng",
+      "bin_id": "B17",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B17",
+        "edge_id": "R11",
+        "position_ratio": 0.684474,
+        "access_point": {
+          "pixel_x": 821.0,
+          "pixel_y": 490.0,
+          "x": 0.712674,
+          "y": 0.56713
         },
-        {
-            "id": "Z18",
-            "name": "Nha xe sinh vien ngoai",
-            "bin_id": "B18"
-        }
-    ]
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    },
+    {
+      "id": "Z18",
+      "name": "Nhà xe sinh viên ngoài",
+      "bin_id": "B18",
+      "routing_destination": {
+        "type": "bin_access_point",
+        "bin_id": "B18",
+        "edge_id": "R11",
+        "position_ratio": 0.237061,
+        "access_point": {
+          "pixel_x": 821.0,
+          "pixel_y": 222.0,
+          "x": 0.712674,
+          "y": 0.256944
+        },
+        "status": "modeled_nearest_walkway_pending_field_confirmation"
+      }
+    }
+  ],
+  "coordinate_reference": {
+    "image_file": "campus-map-base.webp",
+    "image_width": 1152,
+    "image_height": 864,
+    "origin": "top_left",
+    "normalization": {
+      "x": "pixel_x / 1152",
+      "y": "pixel_y / 864"
+    },
+    "accuracy": "Tọa độ được ước lượng thủ công từ hình ảnh; cần đối chiếu lại trên ảnh chồng lớp (overlay)."
+  },
+  "routing_model": {
+    "meaning": "Mỗi khu vực được liên kết với điểm tiếp cận của thùng rác tương ứng. Hiện chưa biểu diễn vùng đa giác hoặc tâm khu vực thành một điểm xuất phát riêng cho người dùng.",
+    "start_point": "Cần có vị trí hiện tại của người dùng hoặc một nút xuất phát được cung cấp riêng để tính toán tuyến đường."
+  }
 }
