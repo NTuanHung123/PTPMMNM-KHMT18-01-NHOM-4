@@ -1,5 +1,5 @@
 {
-  "version": "1.2",
+  "version": "1.3",
   "description": "Mạng đường chính số hóa xấp xỉ từ ảnh sơ đồ Đại Nam 1152x864, dùng làm nền cho định tuyến.",
   "source": {
     "image_width": 1152,
@@ -21,6 +21,10 @@
     }
   },
   "weight_definition": "Độ dài polyline theo pixel chia cho đường chéo ảnh; chỉ là khoảng cách tương đối, không phải mét.",
+  "edge_status_values": {
+    "open": "Đường đi được",
+    "blocked": "Đường bị chặn, bỏ qua khi tìm đường"
+  },
   "nodes": [
     {
       "id": "N01",
@@ -151,6 +155,7 @@
       "from": "N01",
       "to": "N02",
       "direction": "both",
+      "status": "open",
       "weight": 0.182639,
       "length_px": 263.0,
       "geometry": [
@@ -170,6 +175,7 @@
       "from": "N02",
       "to": "N03",
       "direction": "both",
+      "status": "open",
       "weight": 0.417361,
       "length_px": 601.0,
       "geometry": [
@@ -189,6 +195,7 @@
       "from": "N02",
       "to": "N05",
       "direction": "both",
+      "status": "open",
       "weight": 0.068056,
       "length_px": 98.0,
       "geometry": [
@@ -208,6 +215,7 @@
       "from": "N04",
       "to": "N05",
       "direction": "both",
+      "status": "open",
       "weight": 0.127083,
       "length_px": 183.0,
       "geometry": [
@@ -227,6 +235,7 @@
       "from": "N05",
       "to": "N06",
       "direction": "both",
+      "status": "open",
       "weight": 0.113889,
       "length_px": 164.0,
       "geometry": [
@@ -246,6 +255,7 @@
       "from": "N04",
       "to": "N07",
       "direction": "both",
+      "status": "open",
       "weight": 0.220139,
       "length_px": 317.0,
       "geometry": [
@@ -265,6 +275,7 @@
       "from": "N07",
       "to": "N10",
       "direction": "both",
+      "status": "open",
       "weight": 0.2125,
       "length_px": 306.0,
       "geometry": [
@@ -284,6 +295,7 @@
       "from": "N07",
       "to": "N08",
       "direction": "both",
+      "status": "open",
       "weight": 0.240972,
       "length_px": 347.0,
       "geometry": [
@@ -303,6 +315,7 @@
       "from": "N08",
       "to": "N09",
       "direction": "both",
+      "status": "open",
       "weight": 0.175,
       "length_px": 252.0,
       "geometry": [
@@ -322,6 +335,7 @@
       "from": "N06",
       "to": "N08",
       "direction": "both",
+      "status": "open",
       "weight": 0.220139,
       "length_px": 317.0,
       "geometry": [
@@ -341,6 +355,7 @@
       "from": "N10",
       "to": "N11",
       "direction": "both",
+      "status": "open",
       "weight": 0.415972,
       "length_px": 599.0,
       "geometry": [
@@ -360,6 +375,7 @@
       "from": "N09",
       "to": "N11",
       "direction": "both",
+      "status": "open",
       "weight": 0.2125,
       "length_px": 306.0,
       "geometry": [

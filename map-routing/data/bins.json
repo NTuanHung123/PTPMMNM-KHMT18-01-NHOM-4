@@ -1,8 +1,8 @@
 {
-  "version": "1.1",
-  "source": "Bang phan khu va loai thung tren so do mo phong",
+  "version": "1.2",
+  "source": "Bảng phân khu và loại thùng trên sơ đồ mô phỏng",
   "waste_types": {
-    "tai_che": "Rac tai che",
+    "tai_che": "Rác tái chế",
     "huu_co": "Rác hữu cơ",
     "nguy_hai": "Rác nguy hại và rác y tế",
     "rac_con_lai": "Rác còn lại"
@@ -611,5 +611,10 @@
   "road_access_model": {
     "method": "Chiếu tâm biểu tượng thùng rác lên cạnh đường hiện có gần nhất, sau đó tạo một đoạn nối đi bộ giả định.",
     "important": "Đoạn nối chỉ là mô hình hình học dùng cho bản mẫu định tuyến. Cần xác nhận lối đi thực tế tại khuôn viên hoặc bằng sơ đồ đường đi bộ rõ ràng hơn trước khi sử dụng chính thức."
+  },
+  "status_values": {
+    "active": "Thùng dùng được",
+    "full": "Thùng đầy, không chọn làm đích",
+    "maintenance": "Thùng đang bảo trì, không chọn làm đích"
   }
 }
