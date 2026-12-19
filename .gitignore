@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Dataset and model artifacts
+TACO/data/batch_*
+*.pt
+*.pth
+*.onnx
+*.h5
+
+# Archives
+*.zip
+
+waste_ai/crops/

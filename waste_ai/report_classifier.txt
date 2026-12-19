@@ -1,0 +1,29 @@
+Ngưỡng tin cậy: 0.6
+[14 lớp] accuracy=0.516 macro_recall=0.554
+  chai_nhua: precision=0.63 recall=0.61 n=36
+  nap_chai_nhua: precision=0.81 recall=0.68 n=19
+  lon: precision=0.47 recall=0.75 n=20
+  chai_thuy_tinh: precision=0.44 recall=0.58 n=12
+  tai_che_khac: precision=0.55 recall=0.55 n=56
+  thuoc_la: precision=0.88 recall=0.55 n=38
+  mang_nhua: precision=0.60 recall=0.62 n=45
+  bao_bi_nhua: precision=0.32 recall=0.27 n=26
+  ong_hut_nhua: precision=0.67 recall=0.77 n=13
+  thuy_tinh_vo: precision=1.00 recall=0.14 n=7
+  xop: precision=0.45 recall=1.00 n=5
+  coc_nhua: precision=0.50 recall=0.56 n=16
+  khong_tai_che_khac: precision=0.29 recall=0.37 n=38
+  khong_xac_dinh: precision=0.36 recall=0.29 n=55
+[3 nhóm] độ phủ=0.321 accuracy trên phần đã quyết định=0.847 accuracy toàn bộ (không xác định là một nhóm)=0.402
+  tai_che: precision=0.79 recall=0.35 n=143
+  khong_tai_che: precision=0.90 recall=0.29 n=188
+  khong_xac_dinh: precision=0.19 recall=0.91 n=55
+  Ma trận nhầm lẫn (hàng=thật, cột=đoán) ['tai_che', 'khong_tai_che', 'khong_xac_dinh']: [[50, 2, 91], [12, 55, 121], [1, 4, 50]]
+[nguy cơ] pin/thức ăn/bình xịt bị đưa vào tái chế hoặc không tái chế: 1/1
+Độ phủ và accuracy theo ngưỡng:
+  ngưỡng 0.4: độ phủ=0.585 accuracy=0.779
+  ngưỡng 0.5: độ phủ=0.435 accuracy=0.804
+  ngưỡng 0.6: độ phủ=0.321 accuracy=0.847
+  ngưỡng 0.7: độ phủ=0.228 accuracy=0.909
+  ngưỡng 0.8: độ phủ=0.142 accuracy=0.909
+  ngưỡng 0.9: độ phủ=0.070 accuracy=1.000
