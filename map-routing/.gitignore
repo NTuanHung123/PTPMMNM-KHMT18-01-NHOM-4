@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Môi trường ảo
+.venv/
+venv/
+
+# Trình soạn thảo và hệ điều hành
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
