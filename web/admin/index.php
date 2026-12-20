@@ -121,26 +121,6 @@ endif;
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quản trị quy tắc phân loại rác — ĐH Đại Nam</title>
   <link rel="stylesheet" href="/assets/home.css">
-  <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
-    .admin-head { margin-bottom: 20px; }
-    .admin-head p { color: #607467; margin-top: -8px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
-    h1, h2 { margin-top: 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
-    input, select, textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
-    button { margin-top: 12px; padding: 9px 14px; border: 0; border-radius: 6px; background: #0f766e; color: #fff; font-weight: 600; cursor: pointer; }
-    button.danger { background: #b91c1c; margin-top: 0; padding: 5px 10px; font-size: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
-    .alert { padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; }
-    .alert.ok { background: #dcfce7; color: #166534; }
-    .alert.err { background: #fee2e2; color: #991b1b; }
-    .alert.warn { background: #fef3c7; color: #92400e; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #e2e8f0; }
-  </style>
 </head>
 <body class="subpage-body">
 <?php $activePage = ''; require __DIR__ . '/../partials/site_header.php'; ?>

@@ -44,14 +44,20 @@ foreach ($sampleLabels as $filename => $label) {
         <p class="eyebrow">MỘT THÓI QUEN XANH, BẮT ĐẦU TỪ ĐÂY</p>
         <h1>Rác nào,<br><em>bỏ đúng chỗ.</em></h1>
         <p>Chọn khu vực và gửi một tấm ảnh. Bạn sẽ nhận được gợi ý dễ hiểu cùng hướng dẫn phân loại đúng quy ước ở nơi mình đang đứng.</p>
-        <a class="hero-link" href="#phan-loai">Thử phân loại ngay <span aria-hidden="true">↓</span></a>
+        <div class="hero-actions">
+          <a class="hero-link" href="#phan-loai">Thử phân loại ngay <span aria-hidden="true">↓</span></a>
+          <span class="hero-meta">Đại học Đại Nam <i aria-hidden="true">·</i> Hướng dẫn tại chỗ</span>
+        </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="art-leaf art-leaf-one">✳</span>
-        <span class="art-mark">♻</span>
-        <span class="art-leaf art-leaf-two">✦</span>
-        <span class="art-caption">ĐẠI NAM<br><small>CHUNG TAY GIỮ XANH</small></span>
-      </div>
+      <figure class="hero-art">
+        <img src="/samples/giay_carton.jpg" alt="Thùng carton được thu gom để tái chế">
+        <figcaption class="hero-caption">
+          <span class="hero-caption-kicker">MẸO NHỎ · 01</span>
+          <strong>Giấy sạch, để riêng.</strong>
+          <span>Gấp gọn carton trước khi bỏ vào thùng tái chế.</span>
+        </figcaption>
+        <span class="hero-photo-note" aria-hidden="true">MỖI NGÀY, MỘT LỰA CHỌN TỐT</span>
+      </figure>
     </section>
 
     <section class="workbench-wrap" id="phan-loai" aria-labelledby="workbench-title">
