@@ -29,234 +29,13 @@ foreach ($sampleLabels as $key => $title) {
   <title>Nhận diện &amp; Phân loại rác thải — ĐH Đại Nam</title>
   <link rel="stylesheet" href="/assets/inspector.css">
   <link rel="stylesheet" href="/assets/campus_map.css">
-  <style>
-    :root {
-      --primary: #0f766e;
-      --primary-hover: #115e59;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    .topbar {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
-    }
-    .topbar-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .brand {
-      font-weight: 700;
-      font-size: 18px;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .nav-links { display: flex; gap: 14px; font-size: 14px; }
-    .nav-links a {
-      color: #334155;
-      text-decoration: none;
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-    }
-    .nav-links a:hover { border-color: #94a3b8; }
+  <link rel="stylesheet" href="/assets/home.css">
 
-    .container {
-      max-width: 1120px;
-      margin: 20px auto 56px;
-      padding: 0 16px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    .inspector-full {
-      max-width: 1120px;
-      margin: 20px auto 0;
-      padding: 0 16px;
-    }
-    @media (max-width: 820px) {
-      .container { grid-template-columns: 1fr; }
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-    h1, h2, h3 { margin-top: 0; }
-    h2 { font-size: 18px; margin-bottom: 14px; }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #334155;
-    }
-    select, input[type="text"], textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font: inherit;
-      background: #fff;
-    }
-    .upload-box {
-      margin-top: 14px;
-      border: 2px dashed #cbd5e1;
-      border-radius: 10px;
-      padding: 18px;
-      text-align: center;
-      background: #f8fafc;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .upload-box:hover { border-color: var(--primary); background: #f0fdfa; }
-    .preview-wrap {
-      margin-top: 12px;
-      display: none;
-      text-align: center;
-    }
-    .preview-wrap img {
-      max-width: 100%;
-      max-height: 230px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      object-fit: contain;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      margin-top: 14px;
-      padding: 11px 16px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 600;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    .btn:hover:not(:disabled) { background: var(--primary-hover); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-    .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
-
-    .samples-title {
-      margin-top: 18px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .samples-grid {
-      margin-top: 8px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .sample-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px;
-      background: #fff;
-      cursor: pointer;
-      text-align: center;
-      font-size: 12px;
-      transition: border-color 0.15s, transform 0.1s;
-    }
-    .sample-item:hover { border-color: var(--primary); transform: translateY(-1px); }
-    .sample-item img {
-      width: 100%;
-      height: 68px;
-      object-fit: cover;
-      border-radius: 5px;
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .badge-tai_che { background: #dbeafe; color: #1d4ed8; }
-    .badge-huu_co { background: #dcfce7; color: #15803d; }
-    .badge-nguy_hai { background: #fee2e2; color: #b91c1c; }
-    .badge-rac_con_lai { background: #f1f5f9; color: #334155; }
-    .badge-khong_ro { background: #fef3c7; color: #92400e; }
-
-    .status-active { background: #dcfce7; color: #166534; }
-    .status-full { background: #fee2e2; color: #991b1b; }
-    .status-maintenance { background: #fef3c7; color: #92400e; }
-
-    .alert {
-      padding: 12px 14px;
-      border-radius: 8px;
-      margin-top: 12px;
-      font-size: 14px;
-    }
-    .alert-err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .alert-warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .alert-ok { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-
-    .conf-bar {
-      height: 8px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-    .conf-fill {
-      height: 100%;
-      background: var(--primary);
-      transition: width 0.25s ease;
-    }
-    .rule-box {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      border-left: 5px solid var(--primary);
-      background: #f8fafc;
-    }
-    .rule-row { margin: 8px 0; font-size: 14px; }
-    .muted { color: var(--muted); font-size: 13px; }
-    details { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; }
-    summary { cursor: pointer; font-size: 13px; font-weight: 600; color: #334155; }
-  </style>
 </head>
 <body>
   <div class="topbar">
     <div class="topbar-inner">
-      <div class="brand">♻️ Nhận diện &amp; Phân loại rác thải — ĐH Đại Nam (TACO AI)</div>
+      <a class="brand" href="/">♻️ <span>Phân loại rác<small>ĐẠI HỌC ĐẠI NAM</small></span></a>
       <div class="nav-links">
         <a href="/embed_demo.html">Thẻ nhúng mẫu</a>
         <a href="/admin/index.php">Quản trị quy tắc</a>
@@ -264,12 +43,12 @@ foreach ($sampleLabels as $key => $title) {
     </div>
   </div>
 
-  <div class="inspector-full" id="homeInspectorMount"></div>
+  <main><section class="hero"><div class="hero-copy"><p class="eyebrow">SỐNG XANH TỪ NHỮNG ĐIỀU NHỎ</p><h1>Rác nào, bỏ đúng chỗ.</h1><p>Chụp hoặc tải ảnh để nhận diện rác, xác nhận kết quả và tìm hướng dẫn phân loại tại khuôn viên Đại học Đại Nam.</p><div class="hero-points"><span>01 · Chọn khu vực</span><span>02 · Nhận diện</span><span>03 · Xác nhận &amp; xem hướng dẫn</span></div></div><div class="hero-art" aria-hidden="true">♻<i>🌿</i></div></section><div class="inspector-full" id="homeInspectorMount"></div>
 
-  <div class="container">
+  <div class="container" id="phan-loai">
     <!-- Cột trái: Chọn địa điểm & gửi ảnh -->
     <div class="card">
-      <h2>1. Chọn vị trí &amp; Ảnh vật thể rác</h2>
+      <div class="section-heading"><span class="step-number">01</span><div><p class="eyebrow">BẮT ĐẦU TẠI ĐÂY</p><h2>Chọn khu vực &amp; ảnh rác</h2></div></div>
       <div>
         <label for="locationSelect">Khu vực đang đứng (hoặc nhập tọa độ X, Y bên dưới)</label>
         <select id="locationSelect">
@@ -289,11 +68,7 @@ foreach ($sampleLabels as $key => $title) {
         <button type="button" class="btn" id="homeCoordApplyBtn" style="margin-top:0;width:auto;padding:10px 14px;">🧭 Định vị</button>
       </div>
 
-      <div class="upload-box" id="uploadBox" onclick="document.getElementById('imageInput').click()">
-        <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" style="display:none">
-        <div style="font-weight:600;color:#0f766e;">📁 Bấm để chọn ảnh từ máy (hoặc kéo thả ảnh vào đây)</div>
-        <div class="muted">Chọn ảnh xong hệ thống sẽ tự nhận diện ngay (JPG, PNG, WEBP ≤ 5 MB)</div>
-      </div>
+      <div class="upload-box" id="uploadBox" role="button" tabindex="0" aria-label="Chọn hoặc kéo thả ảnh rác"><input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden><input type="file" id="cameraInput" accept="image/*" capture="environment" hidden><span class="upload-icon" aria-hidden="true">↑</span><div class="upload-title">Thêm ảnh rác để nhận diện</div><div class="muted">Kéo thả hoặc chọn ảnh · JPG, PNG, WEBP · tối đa 5 MB</div><div class="upload-actions"><button class="btn btn-secondary" id="chooseImageBtn" type="button">Chọn ảnh</button><button class="btn btn-secondary" id="takePhotoBtn" type="button">Chụp ảnh</button></div></div><p id="uploadStatus" class="muted" role="status" aria-live="polite"></p>
 
       <div class="preview-wrap" id="previewWrap">
         <img id="previewImg" alt="Ảnh xem trước">
@@ -327,11 +102,9 @@ foreach ($sampleLabels as $key => $title) {
 
     <!-- Cột phải: Kết quả AI & Hướng dẫn thùng rác -->
     <div class="card">
-      <h2>2. Kết quả phân loại &amp; Thùng rác phù hợp</h2>
+      <div class="section-heading"><span class="step-number step-number-2">02</span><div><p class="eyebrow">KẾT QUẢ CỦA BẠN</p><h2>Kiểm tra &amp; xác nhận</h2></div></div>
 
-      <div id="emptyState" class="muted">
-        Hãy chọn khu vực và tải ảnh rác (hoặc bấm vào một ảnh mẫu TACO bên trái) để AI nhận diện loại rác và chỉ thùng cần bỏ.
-      </div>
+      <div id="emptyState" class="empty-state"><span aria-hidden="true">✳</span><strong>Kết quả sẽ xuất hiện ở đây</strong><p>Chọn ảnh, nhận diện và kiểm tra nhóm rác trước khi xem hướng dẫn.</p></div>
 
       <div id="errorBox" class="alert alert-err" style="display:none;"></div>
       <div id="retryWrap" style="display:none; gap:8px;">
@@ -369,6 +142,7 @@ foreach ($sampleLabels as $key => $title) {
             <select id="resultLocationSelect"></select>
           </div>
         </div>
+        <button class="btn confirm-btn" id="confirmGroupBtn" type="button">Xác nhận nhóm rác để xem hướng dẫn</button><p id="confirmStatus" class="muted" role="status" aria-live="polite">Hãy kiểm tra nhóm rác do AI đề xuất. Bạn có thể sửa trước khi xác nhận.</p>
       </div>
 
       <div id="ruleWrap" style="display:none;">
@@ -393,7 +167,7 @@ foreach ($sampleLabels as $key => $title) {
     </div>
   </div>
 
-  <div class="inspector-full" id="homeCampusMapMount" style="margin-bottom:48px;"></div>
+  <section class="map-section"><div class="map-intro"><p class="eyebrow">TÌM ĐƯỜNG ĐẾN THÙNG</p><h2>Bản đồ khuôn viên</h2><p>Chọn khu vực và nhóm rác đã xác nhận để xem điểm đến phù hợp.</p></div><div class="inspector-full" id="homeCampusMapMount"></div></section></main><footer class="site-footer">Phân loại đúng hôm nay, giữ khuôn viên xanh ngày mai. <span>Đại học Đại Nam · Dự án sinh viên</span></footer>
 
   <script src="/assets/inspector.js"></script>
   <script src="/assets/campus_map.js"></script>
@@ -404,6 +178,9 @@ foreach ($sampleLabels as $key => $title) {
     let currentWasteLabel = null;
     let wasteGroups = [];
     let locationsList = [];
+    let classificationConfirmed = false;
+    const confirmStatus = document.getElementById('confirmStatus');
+    const confirmGroupBtn = document.getElementById('confirmGroupBtn');
 
     const locationSelect = document.getElementById('locationSelect');
     const resultLocationSelect = document.getElementById('resultLocationSelect');
@@ -432,15 +209,8 @@ foreach ($sampleLabels as $key => $title) {
         locationsList = json.data.locations || [];
         wasteGroups = json.data.waste_groups || [];
 
-        const locOptions = locationsList.map(
-          l => `<option value="${l.id}">${l.name}</option>`
-        ).join('');
-        locationSelect.innerHTML = locOptions;
-        resultLocationSelect.innerHTML = locOptions;
-
-        manualGroupSelect.innerHTML = wasteGroups.map(
-          g => `<option value="${g.code}">${g.name}</option>`
-        ).join('');
+        for (const select of [locationSelect,resultLocationSelect]) select.replaceChildren(...locationsList.map(l=>new Option(l.name,String(l.id))));
+        manualGroupSelect.replaceChildren(...wasteGroups.map(g=>new Option(g.name,g.code)));
       } catch (err) {
         errorBox.textContent = 'Lỗi khởi tạo dữ liệu: ' + err.message;
         errorBox.style.display = 'block';
@@ -448,40 +218,24 @@ foreach ($sampleLabels as $key => $title) {
     }
 
     function setPreviewFile(file, source) {
-      selectedFile = file;
-      selectedSource = source;
-      currentRequestId = makeRequestId();
-      previewImg.src = URL.createObjectURL(file);
-      previewName.textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
-      previewWrap.style.display = 'block';
-      recognizeBtn.disabled = false;
+      if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type)) { document.getElementById('uploadStatus').textContent = 'Hãy chọn ảnh JPG, PNG hoặc WEBP.'; return; }
+      if (file.size > 5*1024*1024) { document.getElementById('uploadStatus').textContent = 'Ảnh vượt quá 5 MB. Hãy chọn ảnh nhỏ hơn.'; return; }
+      document.getElementById('uploadStatus').textContent = 'Ảnh đã sẵn sàng. Bấm “Nhận diện bằng AI” để tiếp tục.';
+      if (previewImg.dataset.objectUrl) URL.revokeObjectURL(previewImg.dataset.objectUrl);
+      selectedFile=file; selectedSource=source; currentRequestId=makeRequestId();
+      previewImg.dataset.objectUrl=URL.createObjectURL(file); previewImg.src=previewImg.dataset.objectUrl;
+      previewName.textContent=file.name+' ('+Math.round(file.size/1024)+' KB)'; previewWrap.style.display='block'; recognizeBtn.disabled=false;
     }
-
-    imageInput.addEventListener('change', () => {
-      if (imageInput.files && imageInput.files[0]) {
-        stopAutoLoop();
-        setPreviewFile(imageInput.files[0], 'upload');
-        runRecognition(false);
-      }
-    });
-
-    const uploadBox = document.getElementById('uploadBox');
-    uploadBox.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      uploadBox.style.borderColor = '#0f766e';
-    });
-    uploadBox.addEventListener('dragleave', () => {
-      uploadBox.style.borderColor = '#cbd5e1';
-    });
-    uploadBox.addEventListener('drop', (e) => {
-      e.preventDefault();
-      uploadBox.style.borderColor = '#cbd5e1';
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-        stopAutoLoop();
-        setPreviewFile(e.dataTransfer.files[0], 'upload');
-        runRecognition(false);
-      }
-    });
+    imageInput.addEventListener('change',()=>{ if(imageInput.files?.[0]){ stopAutoLoop(); setPreviewFile(imageInput.files[0],'upload'); } });
+    const uploadBox=document.getElementById('uploadBox'), cameraInput=document.getElementById('cameraInput');
+    document.getElementById('chooseImageBtn').addEventListener('click',()=>imageInput.click());
+    document.getElementById('takePhotoBtn').addEventListener('click',()=>cameraInput.click());
+    uploadBox.addEventListener('click',e=>{if(e.target===uploadBox||e.target.classList.contains('upload-icon')||e.target.classList.contains('upload-title'))imageInput.click()});
+    uploadBox.addEventListener('keydown',e=>{if(e.target===uploadBox&&['Enter',' '].includes(e.key)){e.preventDefault();imageInput.click()}});
+    cameraInput.addEventListener('change',()=>{if(cameraInput.files?.[0])setPreviewFile(cameraInput.files[0],'upload')});
+    uploadBox.addEventListener('dragover',e=>{e.preventDefault();uploadBox.style.borderColor='#176b50'});
+    uploadBox.addEventListener('dragleave',()=>uploadBox.style.borderColor='');
+    uploadBox.addEventListener('drop',e=>{e.preventDefault();uploadBox.style.borderColor='';if(e.dataTransfer.files?.[0]){stopAutoLoop();setPreviewFile(e.dataTransfer.files[0],'upload')}});
 
     let autoLoopTimer = null;
     const autoOnceBtn = document.getElementById('autoOnceBtn');
@@ -539,7 +293,7 @@ foreach ($sampleLabels as $key => $title) {
           const foundGroup = wasteGroups.find(g => g.code === wg);
           badge.textContent = foundGroup ? foundGroup.name : wg;
           badge.className = 'badge badge-' + wg;
-          resolveSortingRule();
+          classificationConfirmed = false; ruleWrap.style.display = 'none'; confirmStatus.textContent = 'Nhóm rác đã được chọn. Xác nhận để xem hướng dẫn.';
         }
       }
     });
@@ -578,7 +332,7 @@ foreach ($sampleLabels as $key => $title) {
         resultLocationSelect.value = locationSelect.value;
         aiResultWrap.style.display = 'block';
 
-        await resolveSortingRule();
+        classificationConfirmed = false; ruleWrap.style.display = 'none'; confirmStatus.textContent = 'Hãy kiểm tra nhóm rác do AI đề xuất. Bạn có thể sửa trước khi xác nhận.';
       } catch (err) {
         errorBox.textContent = 'Lỗi tự động thêm ảnh: ' + err.message;
         errorBox.style.display = 'block';
@@ -619,31 +373,21 @@ foreach ($sampleLabels as $key => $title) {
       }
     }
 
-    locationSelect.addEventListener('change', () => {
-      resultLocationSelect.value = locationSelect.value;
-      const mappedPt = LOC_ID_TO_COORDS[Number(locationSelect.value)];
-      if (mappedPt) {
-        homeCampusRouter.setCoordinates(mappedPt[0], mappedPt[1], true);
-      }
-      if (aiResultWrap.style.display !== 'none') {
-        resolveSortingRule();
-      }
+    locationSelect.addEventListener('change',()=>{
+      resultLocationSelect.value=locationSelect.value;
+      const pt=LOC_ID_TO_COORDS[Number(locationSelect.value)]; if(pt)homeCampusRouter.setCoordinates(pt[0],pt[1],true);
+      if(classificationConfirmed&&aiResultWrap.style.display!=='none')resolveSortingRule();
     });
-
-    resultLocationSelect.addEventListener('change', () => {
-      locationSelect.value = resultLocationSelect.value;
-      const mappedPt = LOC_ID_TO_COORDS[Number(resultLocationSelect.value)];
-      if (mappedPt) {
-        homeCampusRouter.setCoordinates(mappedPt[0], mappedPt[1], true);
-      }
-      resolveSortingRule();
+    resultLocationSelect.addEventListener('change',()=>{
+      locationSelect.value=resultLocationSelect.value;
+      const pt=LOC_ID_TO_COORDS[Number(resultLocationSelect.value)];if(pt)homeCampusRouter.setCoordinates(pt[0],pt[1],true);
+      if(classificationConfirmed)resolveSortingRule();
     });
-
-    manualGroupSelect.addEventListener('change', () => {
-      homeCampusRouter.setWasteTarget(manualGroupSelect.value, currentWasteLabel);
-      resolveSortingRule();
+    manualGroupSelect.addEventListener('change',()=>{
+      classificationConfirmed=false;ruleWrap.style.display='none';confirmStatus.textContent='Bạn vừa đổi nhóm rác. Xác nhận lại để xem hướng dẫn.';
+      homeCampusRouter.setWasteTarget(manualGroupSelect.value,currentWasteLabel);
     });
-
+    confirmGroupBtn.addEventListener('click',async()=>{classificationConfirmed=true;confirmGroupBtn.disabled=true;confirmStatus.textContent='Đang tra cứu hướng dẫn…';await resolveSortingRule();confirmGroupBtn.disabled=false});
     recognizeBtn.addEventListener('click', () => runRecognition(false));
     retryBtn.addEventListener('click', () => runRecognition(true));
 
@@ -714,7 +458,7 @@ foreach ($sampleLabels as $key => $title) {
         resultLocationSelect.value = String(d.location.id);
         aiResultWrap.style.display = 'block';
 
-        await resolveSortingRule();
+        classificationConfirmed = false; ruleWrap.style.display = 'none'; confirmStatus.textContent = 'Hãy kiểm tra nhóm rác do AI đề xuất. Bạn có thể sửa trước khi xác nhận.';
       } catch (err) {
         errorBox.textContent = 'Lỗi kết nối máy chủ: ' + err.message;
         errorBox.style.display = 'block';
@@ -783,6 +527,7 @@ foreach ($sampleLabels as $key => $title) {
         }
 
         ruleWrap.style.display = 'block';
+        confirmStatus.textContent = 'Đã xác nhận nhóm rác. Hướng dẫn bên dưới phù hợp với khu vực đã chọn.';
         homeCampusRouter.setWasteTarget(wg, currentWasteLabel || wg);
       } catch (err) {
         errorBox.textContent = 'Lỗi tra cứu quy tắc: ' + err.message;
