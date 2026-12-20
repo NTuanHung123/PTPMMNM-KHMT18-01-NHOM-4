@@ -4,7 +4,7 @@
 1. Detector 1 lớp ("rác") khoanh tròn từng vật.
 2. Bộ phân loại 14 lớp chi tiết nhận ảnh từng vật đã cắt.
 3. Bảng tra (`common.py`) chuyển lớp chi tiết sang 3 nhóm: `tai_che`, `khong_tai_che`, `khong_xac_dinh`.
-4. Độ tin cậy của nhóm (tổng xác suất các lớp chi tiết cùng nhóm) thấp hơn ngưỡng -> `khong_xac_dinh`. Đổi ngưỡng khi chạy API bằng biến `WASTE_THRESHOLD`; thử ngưỡng khác khi đánh giá bằng `python test.py 0.5`.
+4. Độ tin cậy thấp hơn ngưỡng (chọn trên tập val) -> `khong_xac_dinh`.
 
 Chia dữ liệu theo ảnh (80/10/10). Sửa bảng nhãn trong `common.py` rồi chạy lại từ bước dữ liệu.
 

@@ -5,6 +5,7 @@ GET  /health  : phiên bản mô hình"""
 import base64, io, os
 from pathlib import Path
 import torch
+from typing import Optional
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse
 from PIL import Image, ImageDraw, ImageOps
@@ -28,6 +29,8 @@ if Path("detector.pt").exists():
     detector, det_version = train_detect.build(), d["version"]
     detector.load_state_dict(d["state"])
     detector.eval()
+    size = int(os.environ.get("WASTE_DET_SIZE", 640))  # cỡ ảnh đưa vào detector; tăng (ví dụ 1024) để thấy vật nhỏ hơn
+    detector.transform.min_size, detector.transform.max_size = (size,), size
 app = FastAPI(title="Waste recognition")
 
 def read_image(file):
@@ -47,7 +50,8 @@ def read_image(file):
         raise HTTPException(400, f"Ảnh quá nhỏ, cạnh tối thiểu {MIN_SIDE}px")
     return img
 
-def classify(images):
+def classify(images, thr=None):
+    thr = THRESHOLD if thr is None else thr
     with torch.no_grad():
         probs = classifier(torch.stack([train.EVAL_TF(i) for i in images])).softmax(1)
     out = []
@@ -59,7 +63,7 @@ def classify(images):
         fine = classes[ks[int(p[ks].argmax())]]  # nhãn chi tiết tốt nhất trong nhóm thắng
         if group == "khong_xac_dinh":
             reason = "not_in_list"
-        elif conf.item() < THRESHOLD:
+        elif conf.item() < thr:
             group, reason = "khong_xac_dinh", "low_confidence"
         out.append({"label": fine, "group": group, "confidence": round(conf.item(), 4), "reason": reason})
     return out
@@ -76,7 +80,7 @@ def predict(file: UploadFile = File(...)):
             "model_version": ckpt["version"]}
 
 @app.post("/detect")
-def detect(file: UploadFile = File(...), threshold: float = 0.4):
+def detect(file: UploadFile = File(...), threshold: float = 0.4, confidence: Optional[float] = None):
     if detector is None:
         raise HTTPException(503, "Chưa có detector.pt")
     img = read_image(file)
@@ -90,7 +94,7 @@ def detect(file: UploadFile = File(...), threshold: float = 0.4):
         pad = 0.1 * max(x2 - x1, y2 - y1)
         crops.append(img.crop((int(max(0, x1 - pad)), int(max(0, y1 - pad)),
                                int(min(img.width, x2 + pad)), int(min(img.height, y2 + pad)))))
-    results = classify(crops) if crops else []
+    results = classify(crops, None if confidence is None else min(max(confidence, 0.1), 0.95)) if crops else []
     draw, objects = ImageDraw.Draw(img), []
     for ((x1, y1, x2, y2), score), r in zip(found, results):
         color = COLORS[r["group"]]

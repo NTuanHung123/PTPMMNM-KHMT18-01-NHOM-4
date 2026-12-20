@@ -44,17 +44,14 @@ def macro_recall(probs, y, n):
     rec = [(pred[y == c] == c).float().mean().item() for c in range(n) if (y == c).any()]
     return sum(rec) / len(rec)
 
-def group_probs(probs, classes):
-    """Cộng xác suất các lớp chi tiết cùng nhóm: (N, 3) theo thứ tự GROUPS."""
-    gp = torch.zeros(len(probs), len(GROUPS))
-    for k, c in enumerate(classes):
-        gp[:, GROUPS.index(GROUP_OF[c])] += probs[:, k]
-    return gp
-
 def decide(probs, classes, thr):
-    """Nhóm cuối cùng theo xác suất đã cộng theo nhóm; không xác định nếu nhóm thắng là không xác định hoặc tin cậy thấp."""
-    conf, idx = group_probs(probs, classes).max(1)
-    return [UNKNOWN if GROUPS[i] == UNKNOWN or c < thr else GROUPS[i] for c, i in zip(conf.tolist(), idx.tolist())]
+    """Nhóm cuối cùng: lớp dự đoán -> nhóm; không xác định nếu ngoài danh sách hoặc tin cậy thấp."""
+    conf, idx = probs.max(1)
+    out = []
+    for c, i in zip(conf.tolist(), idx.tolist()):
+        g = GROUP_OF[classes[i]]
+        out.append(UNKNOWN if g == UNKNOWN or c < thr else g)
+    return out
 
 def _coverage_acc(final, truth):
     done = [(p, t) for p, t in zip(final, truth) if p != UNKNOWN]
