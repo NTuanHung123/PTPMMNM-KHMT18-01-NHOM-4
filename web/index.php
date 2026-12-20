@@ -49,15 +49,21 @@ foreach ($sampleLabels as $filename => $label) {
           <span class="hero-meta">Đại học Đại Nam <i aria-hidden="true">·</i> Hướng dẫn tại chỗ</span>
         </div>
       </div>
-      <figure class="hero-art">
-        <img src="/samples/giay_carton.jpg" alt="Thùng carton được thu gom để tái chế">
-        <figcaption class="hero-caption">
-          <span class="hero-caption-kicker">MẸO NHỎ · 01</span>
-          <strong>Giấy sạch, để riêng.</strong>
-          <span>Gấp gọn carton trước khi bỏ vào thùng tái chế.</span>
-        </figcaption>
-        <span class="hero-photo-note" aria-hidden="true">MỖI NGÀY, MỘT LỰA CHỌN TỐT</span>
-      </figure>
+      <div class="hero-art" id="heroTips" aria-roledescription="carousel" aria-label="Ba mẹo phân loại rác">
+        <img class="hero-image" id="heroTipImage" src="/samples/giay_carton.jpg" alt="Thùng carton được thu gom để tái chế">
+        <div class="hero-caption shape-circle" id="heroTipCard" role="group" aria-roledescription="slide" aria-label="Mẹo 1 trong 3">
+          <span class="hero-caption-kicker" id="heroTipKicker">MẸO NHỎ · 01</span>
+          <strong id="heroTipTitle">Giấy sạch, để riêng.</strong>
+          <span id="heroTipText">Gấp gọn carton trước khi bỏ vào thùng tái chế.</span>
+        </div>
+        <div class="tip-controls" role="group" aria-label="Điều khiển mẹo phân loại">
+          <button type="button" id="heroTipPrevious" aria-label="Mẹo trước">‹</button>
+          <span class="tip-count" id="heroTipCount" aria-hidden="true">01 / 03</span>
+          <button class="tip-pause" type="button" id="heroTipPause" aria-label="Tạm dừng vòng mẹo" aria-pressed="false">Ⅱ</button>
+          <button type="button" id="heroTipNext" aria-label="Mẹo tiếp theo">›</button>
+        </div>
+        <span class="visually-hidden-status" id="heroTipStatus" role="status" aria-live="polite"></span>
+      </div>
     </section>
 
     <section class="workbench-wrap" id="phan-loai" aria-labelledby="workbench-title">
@@ -426,5 +432,6 @@ foreach ($sampleLabels as $filename => $label) {
     });
     loadMetadata();
   </script>
+  <script src="/assets/hero_tips.js"></script>
 </body>
 </html>
