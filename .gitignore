@@ -13,3 +13,5 @@ web/uploads/*.jpeg
 web/uploads/*.png
 web/uploads/*.webp
 web/storage/local_db.json
+storage/*.json
+storage/*.lock
