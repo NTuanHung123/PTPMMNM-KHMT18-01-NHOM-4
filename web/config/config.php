@@ -5,7 +5,7 @@ return [
     'db' => [
         'driver' => getenv('DB_DRIVER') ?: 'auto', // 'auto' ưu tiên MySQL, tự fallback sang JSON cục bộ khi MySQL chưa bật
         'strict' => (getenv('DB_STRICT') ?: '0') === '1',
-        'json_fallback_path' => __DIR__ . '/../storage/local_db.json',
+        'json_fallback_path' => dirname(__DIR__, 2) . '/storage/local_db.json',
         'host' => getenv('DB_HOST') ?: '127.0.0.1',
         'port' => getenv('DB_PORT') ?: '3306',
         'name' => getenv('DB_NAME') ?: 'campus_waste_db',
@@ -30,7 +30,13 @@ return [
         ],
     ],
     'admin' => [
+        'email' => strtolower(getenv('ADMIN_EMAIL') ?: 'admin@dainam.edu.vn'),
+        'name' => getenv('ADMIN_NAME') ?: 'Quản trị viên',
         'password' => getenv('ADMIN_PASSWORD') ?: 'admin123',
+    ],
+    'auth' => [
+        // Keep account records outside the public web root. Override for shared deployments.
+        'users_path' => dirname(__DIR__, 2) . '/storage/users.json',
     ],
     'waste_groups' => [
         'tai_che' => 'Rác tái chế',

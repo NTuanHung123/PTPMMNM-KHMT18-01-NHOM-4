@@ -1,8 +1,7 @@
 <?php
 declare(strict_types=1);
 
-session_start();
-
+require_once __DIR__ . '/../src/Auth.php';
 require_once __DIR__ . '/../src/Database.php';
 require_once __DIR__ . '/../src/RuleRepositoryInterface.php';
 require_once __DIR__ . '/../src/MysqlRuleRepository.php';
@@ -10,29 +9,34 @@ require_once __DIR__ . '/../src/JsonRuleRepository.php';
 require_once __DIR__ . '/../src/RepositoryFactory.php';
 require_once __DIR__ . '/../src/RuleService.php';
 
+use App\Auth;
 use App\RepositoryFactory;
 use App\RuleService;
 
 $config = require __DIR__ . '/../config/config.php';
-$flash = null;
-$error = null;
-
-if (isset($_GET['logout'])) {
-    unset($_SESSION['admin_logged_in']);
-    header('Location: index.php');
+$store = Auth::store($config);
+Auth::startSession();
+$currentUser = Auth::user($store);
+if ($currentUser === null) {
+    header('Location: /login.php?next=%2Fadmin%2Findex.php');
+    exit;
+}
+if (($currentUser['role'] ?? '') !== 'admin') {
+    http_response_code(403);
+    echo '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Không có quyền truy cập · Đúng chỗ</title><link rel="stylesheet" href="/assets/home.css"></head><body class="subpage-body">';
+    $activePage = '';
+    $csrfToken = Auth::token();
+    require __DIR__ . '/../partials/site_header.php';
+    echo '<main class="subpage-main"><section class="content-card"><p class="eyebrow">KHU VỰC QUẢN TRỊ</p><h1>Bạn chưa có quyền truy cập</h1><p>Trang này dành cho tài khoản quản trị viên.</p><a class="primary-link" href="/">Quay về trang chủ</a></section></main>';
+    require __DIR__ . '/../partials/site_footer.php';
+    echo '</body></html>';
     exit;
 }
 
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['admin_password'])) {
-    if (hash_equals($config['admin']['password'], (string) $_POST['admin_password'])) {
-        $_SESSION['admin_logged_in'] = true;
-        header('Location: index.php');
-        exit;
-    }
-    $error = 'Mật khẩu quản trị không đúng.';
-}
-
-$isLoggedIn = !empty($_SESSION['admin_logged_in']);
+$flash = null;
+$error = null;
+$csrfToken = Auth::token();
+$isLoggedIn = true;
 
 if ($isLoggedIn):
     try {
@@ -40,6 +44,10 @@ if ($isLoggedIn):
         $service = new RuleService($repo, $config);
 
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['action'])) {
+            if (!Auth::validToken($_POST['csrf_token'] ?? null)) {
+                http_response_code(403);
+                throw new \RuntimeException('CSRF_INVALID');
+            }
             $action = (string) $_POST['action'];
             if ($action === 'save_location') {
                 $code = strtoupper(trim((string) ($_POST['loc_code'] ?? '')));
@@ -96,7 +104,12 @@ if ($isLoggedIn):
         $rules = $repo->listRules();
         $feedbacks = $repo->listFeedbacks();
     } catch (\Throwable $e) {
-        $error = 'Lỗi kết nối CSDL: ' . $e->getMessage();
+        $error = $e->getMessage() === 'CSRF_INVALID'
+            ? 'Phiên biểu mẫu đã hết hạn. Vui lòng tải lại trang rồi thử lại.'
+            : 'Lỗi dữ liệu: ' . $e->getMessage();
+        if ($e->getMessage() === 'CSRF_INVALID') {
+            http_response_code(403);
+        }
         $locations = $bins = $rules = $feedbacks = [];
     }
 endif;
@@ -107,48 +120,20 @@ endif;
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quản trị quy tắc phân loại rác — ĐH Đại Nam</title>
-  <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
-    h1, h2 { margin-top: 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
-    input, select, textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
-    button { margin-top: 12px; padding: 9px 14px; border: 0; border-radius: 6px; background: #0f766e; color: #fff; font-weight: 600; cursor: pointer; }
-    button.danger { background: #b91c1c; margin-top: 0; padding: 5px 10px; font-size: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
-    .alert { padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; }
-    .alert.ok { background: #dcfce7; color: #166534; }
-    .alert.err { background: #fee2e2; color: #991b1b; }
-    .alert.warn { background: #fef3c7; color: #92400e; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #e2e8f0; }
-  </style>
+  <link rel="stylesheet" href="/assets/home.css">
 </head>
-<body>
+<body class="subpage-body">
+<?php $activePage = ''; require __DIR__ . '/../partials/site_header.php'; ?>
 <div class="wrap">
-  <header>
+  <div class="admin-head">
     <h1>Quản trị quy tắc phân loại rác</h1>
-    <?php if ($isLoggedIn): ?>
-      <a href="?logout=1">Đăng xuất</a>
-    <?php endif; ?>
-  </header>
+    <p>Xin chào <?= htmlspecialchars($currentUser['name'], ENT_QUOTES, 'UTF-8') ?>. Quản lý địa điểm, thùng rác, hướng dẫn và góp ý.</p>
+  </div>
 
   <?php if ($flash): ?><div class="alert ok"><?= htmlspecialchars($flash, ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?>
   <?php if ($error): ?><div class="alert err"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?>
 
-  <?php if (!$isLoggedIn): ?>
-    <div class="card" style="max-width:380px;">
-      <h2>Đăng nhập quản trị</h2>
-      <form method="post">
-        <label for="admin_password">Mật khẩu quản trị</label>
-        <input id="admin_password" type="password" name="admin_password" required>
-        <button type="submit">Đăng nhập</button>
-      </form>
-    </div>
-  <?php else: ?>
+  <?php if ($isLoggedIn): ?>
     <div class="card">
       <h2>Cảnh báo thiếu hướng dẫn theo địa điểm</h2>
       <?php foreach ($locations as $loc):
@@ -172,6 +157,7 @@ endif;
         <h2>Thêm / Cập nhật Địa điểm</h2>
         <form method="post">
           <input type="hidden" name="action" value="save_location">
+          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
           <label for="loc_code">Mã địa điểm (VD: TOA_B)</label>
           <input id="loc_code" name="loc_code" required>
           <label for="loc_name">Tên địa điểm</label>
@@ -186,6 +172,7 @@ endif;
         <h2>Thêm / Cập nhật Thùng rác</h2>
         <form method="post">
           <input type="hidden" name="action" value="save_bin">
+          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
           <label for="bin_code">Mã thùng (VD: BIN_B_NHUA)</label>
           <input id="bin_code" name="bin_code" required>
           <label for="bin_name">Tên thùng hiển thị</label>
@@ -212,6 +199,7 @@ endif;
         <h2>Thêm / Sửa Quy tắc phân loại</h2>
         <form method="post">
           <input type="hidden" name="action" value="save_rule">
+          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
           <label for="rule_location_id">Địa điểm</label>
           <select id="rule_location_id" name="rule_location_id" required>
             <?php foreach ($locations as $loc): ?>
@@ -261,6 +249,7 @@ endif;
               <td>
                 <form method="post" onsubmit="return confirm('Xóa quy tắc này?');">
                   <input type="hidden" name="action" value="delete_rule">
+                  <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                   <input type="hidden" name="rule_id" value="<?= (int) $r['id'] ?>">
                   <button type="submit" class="danger">Xóa</button>
                 </form>
@@ -287,13 +276,14 @@ endif;
               <td>
                 <form method="post" style="display:flex;gap:6px;align-items:center;">
                   <input type="hidden" name="action" value="update_feedback_status">
+                  <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                   <input type="hidden" name="feedback_id" value="<?= (int) $fb['id'] ?>">
                   <select name="fb_status" style="width:auto;">
                     <?php foreach (['new' => 'Mới', 'reviewed' => 'Đã xem', 'resolved' => 'Đã xử lý'] as $k => $v): ?>
                       <option value="<?= $k ?>" <?= $fb['status'] === $k ? 'selected' : '' ?>><?= $v ?></option>
                     <?php endforeach; ?>
                   </select>
-                  <button type="submit" style="margin-top:0;padding:5px 10px;font-size:12px;">Lưu</button>
+                  <button type="submit" style="margin-top:0;padding:5px 10px;font-size: 14px;">Lưu</button>
                 </form>
               </td>
             </tr>
@@ -303,5 +293,6 @@ endif;
     </div>
   <?php endif; ?>
 </div>
+<?php require __DIR__ . '/../partials/site_footer.php'; ?>
 </body>
 </html>

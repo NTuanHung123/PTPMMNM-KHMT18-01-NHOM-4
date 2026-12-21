@@ -40,7 +40,7 @@ class CampusRouteWidget {
     this.container.innerHTML = `
       <div class="campus-route-card">
         <h2 style="margin:0 0 6px;font-size:18px;">🧭 Định vị tọa độ &amp; Chỉ đường tới thùng rác phù hợp gần nhất</h2>
-        <p style="margin:0 0 12px;font-size:13.5px;color:#64748b;">
+        <p style="margin:0 0 12px;font-size: 14px;color:#64748b;">
           Nhập trực tiếp tọa độ <code>(X, Y)</code> hoặc <strong>bấm chuột vào bất kỳ vị trí nào trên sơ đồ trường</strong> để tìm thùng rác khả dụng gần nhất (tự động né thùng đang đầy hoặc bảo trì).
         </p>
 
@@ -78,18 +78,28 @@ class CampusRouteWidget {
                 📍 Tọa độ đang đứng: X=${this.state.x}, Y=${this.state.y} · Bấm lên sơ đồ để đổi vị trí
               </div>
             </div>
-            <div class="cr-legend">
-              <span><i class="cr-lg-dot" style="background:#2563eb;"></i> Vị trí của bạn</span>
-              <span><i class="cr-lg-dot" style="background:#16a34a;"></i> Thùng đích gần nhất</span>
-              <span><i class="cr-lg-dot" style="background:#dc2626;"></i> Thùng đang ĐẦY / Bảo trì (tự né)</span>
-              <span><i class="cr-lg-dot" style="background:#0284c7;"></i> Lộ trình đi bộ ngắn nhất</span>
+            <div class="cr-legend" role="group" aria-label="Chú giải bản đồ">
+              <div class="cr-legend-row">
+                <span><i class="cr-legend-marker cr-legend-user" aria-hidden="true"></i> Vị trí bạn chọn</span>
+                <span><i class="cr-legend-marker cr-legend-bin" aria-hidden="true"></i> Thùng rác</span>
+                <span><i class="cr-legend-marker cr-legend-target" aria-hidden="true"></i> Thùng đích</span>
+                <span><i class="cr-legend-marker cr-legend-unavailable" aria-hidden="true"></i> Thùng đầy / bảo trì</span>
+                <span><i class="cr-lg-route" aria-hidden="true"></i> Lộ trình đi bộ</span>
+              </div>
+              <div class="cr-legend-row cr-legend-types">
+                <strong>Ngăn tiếp nhận:</strong>
+                <span><i class="cr-lg-type" style="background:#3b7f99;" aria-hidden="true"></i> Tái chế</span>
+                <span><i class="cr-lg-type" style="background:#63945c;" aria-hidden="true"></i> Hữu cơ</span>
+                <span><i class="cr-lg-type" style="background:#bd594d;" aria-hidden="true"></i> Nguy hại</span>
+                <span><i class="cr-lg-type" style="background:#828a82;" aria-hidden="true"></i> Còn lại</span>
+              </div>
             </div>
           </div>
 
           <div>
             <div id="crSkippedWrap"></div>
             <div class="cr-info-box" id="crResultBox">
-              <div style="color:#64748b;font-size:13.5px;">Đang tính toán lộ trình ngắn nhất trên mạng đường trường...</div>
+              <div style="color:#64748b;font-size: 14px;">Đang tính toán lộ trình ngắn nhất trên mạng đường trường...</div>
             </div>
 
             <div class="cr-sim-box">
@@ -101,7 +111,7 @@ class CampusRouteWidget {
                   <option value="full">Thùng đã đầy</option>
                   <option value="maintenance">Đang bảo trì</option>
                 </select>
-                <button type="button" id="crSimApply" class="cr-btn" style="padding:6px 11px;font-size:12.5px;">Áp dụng</button>
+                <button type="button" id="crSimApply" class="cr-btn" style="padding:6px 11px;font-size: 14px;">Áp dụng</button>
               </div>
             </div>
           </div>
@@ -263,51 +273,79 @@ class CampusRouteWidget {
   _renderMapOverlay(d) {
     const parts = [];
     const targetId = d.target_bin?.id || null;
-    const skippedIds = new Set((d.skipped_nearby || []).map((s) => s.id));
+    const groupColors = {
+      tai_che: '#3b7f99',
+      huu_co: '#63945c',
+      nguy_hai: '#bd594d',
+      rac_con_lai: '#828a82',
+    };
+    const groupOrder = Object.keys(groupColors);
 
-    // 1. Vẽ lộ trình đi bộ Dijkstra
     if (d.found && Array.isArray(d.path_points) && d.path_points.length >= 2) {
-      const ptsStr = d.path_points.map((p) => `${p[0]},${p[1]}`).join(' ');
-      parts.push(`<polyline class="cr-route-glow" points="${ptsStr}"></polyline>`);
-      parts.push(`<polyline class="cr-route-line" points="${ptsStr}"></polyline>`);
+      const ptsStr = d.path_points.map((point) => String(point[0]) + ',' + String(point[1])).join(' ');
+      parts.push('<polyline class="cr-route-glow" points="' + ptsStr + '"></polyline>');
+      parts.push('<polyline class="cr-route-line" points="' + ptsStr + '"></polyline>');
     }
 
-    // 2. Vẽ trạng thái các thùng liên quan (thùng bị bỏ qua do đầy/bảo trì & thùng đích)
-    (d.all_bins || []).forEach((b) => {
-      if (b.id === targetId) {
-        parts.push(`<circle class="cr-pulse-ring" cx="${b.x}" cy="${b.y}" r="18" fill="#16a34a"></circle>`);
-        parts.push(`<circle cx="${b.x}" cy="${b.y}" r="10" fill="#16a34a" stroke="#ffffff" stroke-width="3"></circle>`);
-        const lx = Math.min(1010, Math.max(10, b.x - 52));
-        const ly = b.y > 55 ? b.y - 36 : b.y + 18;
-        parts.push(
-          `<g transform="translate(${lx}, ${ly})">` +
-          `<rect rx="6" ry="6" width="118" height="24" fill="#15803d" stroke="#ffffff" stroke-width="1.5"></rect>` +
-          `<text x="59" y="16" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">🎯 ${b.id} (~${b.distance_m}m)</text>` +
-          `</g>`
-        );
-      } else if (skippedIds.has(b.id) && b.effective_status !== 'active') {
-        parts.push(`<circle cx="${b.x}" cy="${b.y}" r="11" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="2.5"></circle>`);
-        parts.push(`<text x="${b.x}" y="${b.y + 4}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">✕</text>`);
+    (d.all_bins || []).forEach((bin) => {
+      const x = Number(bin.x);
+      const y = Number(bin.y);
+      const isTarget = bin.id === targetId;
+      const isUnavailable = bin.effective_status !== 'active';
+      const acceptedGroups = new Set(Array.isArray(bin.waste_types) ? bin.waste_types : []);
+
+      parts.push('<g class="cr-bin-marker' + (isTarget ? ' is-target' : '') + (isUnavailable ? ' is-unavailable' : '') + '">');
+      parts.push('<title>' + this._esc(bin.id + ' · ' + bin.name + ' · ' + acceptedGroups.size + ' nhóm tiếp nhận') + '</title>');
+
+      if (isTarget) {
+        parts.push('<rect class="cr-pulse-square" x="' + (x - 16) + '" y="' + (y - 16) + '" width="32" height="32" rx="4"></rect>');
       }
+
+      parts.push('<rect class="cr-bin-shell" x="' + (x - 11) + '" y="' + (y - 11) + '" width="22" height="22" rx="3"></rect>');
+      groupOrder.forEach((group, index) => {
+        const cellX = x - 7 + (index % 2) * 8;
+        const cellY = y - 7 + Math.floor(index / 2) * 8;
+        const fill = acceptedGroups.has(group) ? groupColors[group] : '#e5e8e1';
+        parts.push('<rect class="cr-bin-cell" x="' + cellX + '" y="' + cellY + '" width="7" height="7" fill="' + fill + '"></rect>');
+      });
+      parts.push('<rect class="cr-bin-frame" x="' + (x - 11) + '" y="' + (y - 11) + '" width="22" height="22" rx="3"></rect>');
+
+      if (isUnavailable) {
+        parts.push('<line class="cr-bin-status-underlay" x1="' + (x - 8) + '" y1="' + (y - 8) + '" x2="' + (x + 8) + '" y2="' + (y + 8) + '"></line>');
+        parts.push('<line class="cr-bin-status-underlay" x1="' + (x + 8) + '" y1="' + (y - 8) + '" x2="' + (x - 8) + '" y2="' + (y + 8) + '"></line>');
+        parts.push('<line class="cr-bin-status-cross" x1="' + (x - 8) + '" y1="' + (y - 8) + '" x2="' + (x + 8) + '" y2="' + (y + 8) + '"></line>');
+        parts.push('<line class="cr-bin-status-cross" x1="' + (x + 8) + '" y1="' + (y - 8) + '" x2="' + (x - 8) + '" y2="' + (y + 8) + '"></line>');
+      }
+
+      if (isTarget) {
+        const labelX = Math.min(1010, Math.max(10, x - 52));
+        const labelY = y > 55 ? y - 36 : y + 18;
+        parts.push(
+          '<g transform="translate(' + labelX + ', ' + labelY + ')">' +
+          '<rect rx="6" ry="6" width="118" height="24" fill="#15803d" stroke="#ffffff" stroke-width="1.5"></rect>' +
+          '<text x="59" y="16" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Thùng ' + this._esc(bin.id) + ' (~' + this._esc(bin.distance_m) + 'm)</text>' +
+          '</g>'
+        );
+      }
+
+      parts.push('</g>');
     });
 
-    // 3. Ghim vị trí người dùng (X, Y)
     const ux = d.user_pos.x;
     const uy = d.user_pos.y;
-    parts.push(`<circle cx="${ux}" cy="${uy}" r="15" fill="#2563eb" fill-opacity="0.25"></circle>`);
-    parts.push(`<circle cx="${ux}" cy="${uy}" r="8.5" fill="#2563eb" stroke="#ffffff" stroke-width="3"></circle>`);
-    const ulx = Math.min(1015, Math.max(8, ux - 48));
-    const uly = uy > 45 ? uy - 33 : uy + 14;
+    parts.push('<circle class="cr-user-pulse" cx="' + ux + '" cy="' + uy + '" r="15"></circle>');
+    parts.push('<circle class="cr-user-marker" cx="' + ux + '" cy="' + uy + '" r="8.5"></circle>');
+    const userLabelX = Math.min(1015, Math.max(8, ux - 48));
+    const userLabelY = uy > 45 ? uy - 33 : uy + 14;
     parts.push(
-      `<g transform="translate(${ulx}, ${uly})">` +
-      `<rect rx="6" ry="6" width="104" height="22" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.5"></rect>` +
-      `<text x="52" y="15" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">📍 Bạn (${Math.round(ux)},${Math.round(uy)})</text>` +
-      `</g>`
+      '<g transform="translate(' + userLabelX + ', ' + userLabelY + ')">' +
+      '<rect rx="6" ry="6" width="104" height="22" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.5"></rect>' +
+      '<text x="52" y="15" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Bạn (' + Math.round(ux) + ', ' + Math.round(uy) + ')</text>' +
+      '</g>'
     );
 
     this.svgEl.innerHTML = parts.join('');
   }
-
   _renderInfoPanel(d) {
     // Hiển thị cảnh báo nếu hệ thống vừa tự động bỏ qua thùng gần hơn bị ĐẦY / BẢO TRÌ / thiếu ngăn
     const skipped = d.skipped_nearby || [];
@@ -345,19 +383,19 @@ class CampusRouteWidget {
     };
     const stepsHtml = (d.steps || []).map((s) => `<li>${this._esc(s)}</li>`).join('');
     const altHtml = (d.alternatives || []).length
-      ? `<div style="margin-top:10px;font-size:12px;color:#64748b;">Thùng dự phòng gần tiếp theo: ` +
+      ? `<div style="margin-top:10px;font-size: 14px;color:#64748b;">Thùng dự phòng gần tiếp theo: ` +
         d.alternatives.map((a) => `<strong>${a.id}</strong> (${this._esc(a.area_name)} — ~${a.distance_m}m)`).join(', ') +
         `</div>`
       : '';
 
     this.resultBox.innerHTML = `
-      <div style="font-size:12px;font-weight:700;color:#0f766e;text-transform:uppercase;letter-spacing:0.03em;">
+      <div style="font-size: 14px;font-weight:700;color:#0f766e;text-transform:uppercase;letter-spacing:0.03em;">
         Thùng rác phù hợp gần nhất
       </div>
       <div style="font-size:17px;font-weight:700;color:#0f172a;margin-top:2px;">
         🎯 ${this._esc(tb.name)}
       </div>
-      <div style="font-size:13px;color:#475569;margin-top:3px;">
+      <div style="font-size: 14px;color:#475569;margin-top:3px;">
         Vật thể: <strong>${this._esc(d.waste_label || wgNames[d.waste_group] || d.waste_group)}</strong>
         · Nhóm: <strong>${this._esc(wgNames[d.waste_group] || d.waste_group)}</strong>
       </div>
@@ -377,11 +415,11 @@ class CampusRouteWidget {
         </div>
       </div>
 
-      <div style="font-size:13.5px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:9px 11px;border-radius:8px;margin-bottom:10px;">
+      <div style="font-size: 14px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:9px 11px;border-radius:8px;margin-bottom:10px;">
         <strong>📋 Cách bỏ rác:</strong> ${this._esc(tb.instruction)}
       </div>
 
-      <div style="font-size:13px;font-weight:700;color:#334155;">🚶 Lộ trình di chuyển trên sơ đồ:</div>
+      <div style="font-size: 14px;font-weight:700;color:#334155;">🚶 Lộ trình di chuyển trên sơ đồ:</div>
       <ol class="cr-steps">${stepsHtml}</ol>
       ${altHtml}
     `;

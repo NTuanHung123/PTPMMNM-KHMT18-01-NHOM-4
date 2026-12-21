@@ -223,7 +223,7 @@ class TacoInspectorWidget {
     const stats = this.state.analysis?.treatment_stats || [];
     this.statsList.innerHTML = '';
     if (!stats.length) {
-      this.statsList.innerHTML = '<div style="color:#64748b;font-size:13px;">Không phát hiện vật thể rác.</div>';
+      this.statsList.innerHTML = '<div style="color:#64748b;font-size: 14px;">Không phát hiện vật thể rác.</div>';
       return;
     }
     stats.forEach((st) => {
