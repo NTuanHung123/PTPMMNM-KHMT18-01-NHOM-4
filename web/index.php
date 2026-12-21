@@ -51,16 +51,11 @@ foreach ($sampleLabels as $filename => $label) {
       </div>
       <div class="hero-art" id="heroTips" aria-roledescription="carousel" aria-label="Ba mẹo phân loại rác">
         <img class="hero-image" id="heroTipImage" src="/samples/giay_carton.jpg" alt="Thùng carton được thu gom để tái chế">
-        <div class="hero-caption shape-circle" id="heroTipCard" role="group" aria-roledescription="slide" aria-label="Mẹo 1 trong 3">
+        <div class="hero-caption shape-circle" id="heroTipCard" role="group" aria-roledescription="slide" aria-live="polite" aria-atomic="true" aria-label="Mẹo 1 trong 3">
           <span class="hero-caption-kicker" id="heroTipKicker">MẸO NHỎ · 01</span>
           <strong id="heroTipTitle">Giấy sạch, để riêng.</strong>
           <span id="heroTipText">Gấp gọn carton trước khi bỏ vào thùng tái chế.</span>
         </div>
-        <div class="tip-controls" role="group" aria-label="Điều khiển mẹo phân loại">
-          <span class="tip-count" id="heroTipCount" aria-hidden="true">01 / 03</span>
-          <button class="tip-pause" type="button" id="heroTipPause" aria-label="Tạm dừng vòng mẹo" aria-pressed="false">Ⅱ</button>
-        </div>
-        <span class="visually-hidden-status" id="heroTipStatus" role="status" aria-live="polite"></span>
       </div>
     </section>
 

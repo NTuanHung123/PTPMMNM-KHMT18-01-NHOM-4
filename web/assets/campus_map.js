@@ -40,7 +40,7 @@ class CampusRouteWidget {
     this.container.innerHTML = `
       <div class="campus-route-card">
         <h2 style="margin:0 0 6px;font-size:18px;">🧭 Định vị tọa độ &amp; Chỉ đường tới thùng rác phù hợp gần nhất</h2>
-        <p style="margin:0 0 12px;font-size:13.5px;color:#64748b;">
+        <p style="margin:0 0 12px;font-size: 14px;color:#64748b;">
           Nhập trực tiếp tọa độ <code>(X, Y)</code> hoặc <strong>bấm chuột vào bất kỳ vị trí nào trên sơ đồ trường</strong> để tìm thùng rác khả dụng gần nhất (tự động né thùng đang đầy hoặc bảo trì).
         </p>
 
@@ -99,7 +99,7 @@ class CampusRouteWidget {
           <div>
             <div id="crSkippedWrap"></div>
             <div class="cr-info-box" id="crResultBox">
-              <div style="color:#64748b;font-size:13.5px;">Đang tính toán lộ trình ngắn nhất trên mạng đường trường...</div>
+              <div style="color:#64748b;font-size: 14px;">Đang tính toán lộ trình ngắn nhất trên mạng đường trường...</div>
             </div>
 
             <div class="cr-sim-box">
@@ -111,7 +111,7 @@ class CampusRouteWidget {
                   <option value="full">Thùng đã đầy</option>
                   <option value="maintenance">Đang bảo trì</option>
                 </select>
-                <button type="button" id="crSimApply" class="cr-btn" style="padding:6px 11px;font-size:12.5px;">Áp dụng</button>
+                <button type="button" id="crSimApply" class="cr-btn" style="padding:6px 11px;font-size: 14px;">Áp dụng</button>
               </div>
             </div>
           </div>
@@ -323,7 +323,7 @@ class CampusRouteWidget {
         parts.push(
           '<g transform="translate(' + labelX + ', ' + labelY + ')">' +
           '<rect rx="6" ry="6" width="118" height="24" fill="#15803d" stroke="#ffffff" stroke-width="1.5"></rect>' +
-          '<text x="59" y="16" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">Thùng ' + this._esc(bin.id) + ' (~' + this._esc(bin.distance_m) + 'm)</text>' +
+          '<text x="59" y="16" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Thùng ' + this._esc(bin.id) + ' (~' + this._esc(bin.distance_m) + 'm)</text>' +
           '</g>'
         );
       }
@@ -340,7 +340,7 @@ class CampusRouteWidget {
     parts.push(
       '<g transform="translate(' + userLabelX + ', ' + userLabelY + ')">' +
       '<rect rx="6" ry="6" width="104" height="22" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.5"></rect>' +
-      '<text x="52" y="15" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">Bạn (' + Math.round(ux) + ', ' + Math.round(uy) + ')</text>' +
+      '<text x="52" y="15" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Bạn (' + Math.round(ux) + ', ' + Math.round(uy) + ')</text>' +
       '</g>'
     );
 
@@ -383,19 +383,19 @@ class CampusRouteWidget {
     };
     const stepsHtml = (d.steps || []).map((s) => `<li>${this._esc(s)}</li>`).join('');
     const altHtml = (d.alternatives || []).length
-      ? `<div style="margin-top:10px;font-size:12px;color:#64748b;">Thùng dự phòng gần tiếp theo: ` +
+      ? `<div style="margin-top:10px;font-size: 14px;color:#64748b;">Thùng dự phòng gần tiếp theo: ` +
         d.alternatives.map((a) => `<strong>${a.id}</strong> (${this._esc(a.area_name)} — ~${a.distance_m}m)`).join(', ') +
         `</div>`
       : '';
 
     this.resultBox.innerHTML = `
-      <div style="font-size:12px;font-weight:700;color:#0f766e;text-transform:uppercase;letter-spacing:0.03em;">
+      <div style="font-size: 14px;font-weight:700;color:#0f766e;text-transform:uppercase;letter-spacing:0.03em;">
         Thùng rác phù hợp gần nhất
       </div>
       <div style="font-size:17px;font-weight:700;color:#0f172a;margin-top:2px;">
         🎯 ${this._esc(tb.name)}
       </div>
-      <div style="font-size:13px;color:#475569;margin-top:3px;">
+      <div style="font-size: 14px;color:#475569;margin-top:3px;">
         Vật thể: <strong>${this._esc(d.waste_label || wgNames[d.waste_group] || d.waste_group)}</strong>
         · Nhóm: <strong>${this._esc(wgNames[d.waste_group] || d.waste_group)}</strong>
       </div>
@@ -415,11 +415,11 @@ class CampusRouteWidget {
         </div>
       </div>
 
-      <div style="font-size:13.5px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:9px 11px;border-radius:8px;margin-bottom:10px;">
+      <div style="font-size: 14px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:9px 11px;border-radius:8px;margin-bottom:10px;">
         <strong>📋 Cách bỏ rác:</strong> ${this._esc(tb.instruction)}
       </div>
 
-      <div style="font-size:13px;font-weight:700;color:#334155;">🚶 Lộ trình di chuyển trên sơ đồ:</div>
+      <div style="font-size: 14px;font-weight:700;color:#334155;">🚶 Lộ trình di chuyển trên sơ đồ:</div>
       <ol class="cr-steps">${stepsHtml}</ol>
       ${altHtml}
     `;

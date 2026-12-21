@@ -31,30 +31,14 @@
   const kicker = document.getElementById('heroTipKicker');
   const title = document.getElementById('heroTipTitle');
   const text = document.getElementById('heroTipText');
-  const count = document.getElementById('heroTipCount');
-  const status = document.getElementById('heroTipStatus');
-  const pause = document.getElementById('heroTipPause');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let activeIndex = 0;
   let timer = null;
-  let paused = false;
 
   tips.forEach((tip) => {
     const preload = new Image();
     preload.src = tip.image;
   });
-
-  function updatePauseButton() {
-    if (reducedMotion.matches) {
-      pause.hidden = true;
-      return;
-    }
-    pause.hidden = false;
-    pause.textContent = paused ? '▶' : 'Ⅱ';
-    pause.setAttribute('aria-label', paused ? 'Tiếp tục vòng mẹo' : 'Tạm dừng vòng mẹo');
-    pause.setAttribute('aria-pressed', paused ? 'true' : 'false');
-  }
 
   function stopTimer() {
     if (timer !== null) {
@@ -65,14 +49,14 @@
 
   function startTimer() {
     stopTimer();
-    if (paused || document.hidden) return;
+    if (document.hidden) return;
     timer = window.setTimeout(() => {
-      showTip(activeIndex + 1, false);
+      showTip(activeIndex + 1);
       startTimer();
     }, 4800);
   }
 
-  function showTip(index, announce) {
+  function showTip(index) {
     activeIndex = (index + tips.length) % tips.length;
     const tip = tips[activeIndex];
     image.classList.remove('is-changing');
@@ -85,20 +69,8 @@
     kicker.textContent = `MẸO NHỎ · 0${activeIndex + 1}`;
     title.textContent = tip.title;
     text.textContent = tip.text;
-    count.textContent = `0${activeIndex + 1} / 0${tips.length}`;
-    if (announce) status.textContent = `Mẹo ${activeIndex + 1} trong ${tips.length}: ${tip.title} ${tip.text}`;
   }
 
-  pause.addEventListener('click', () => {
-    paused = !paused;
-    updatePauseButton();
-    startTimer();
-    status.textContent = paused ? 'Đã tạm dừng vòng mẹo.' : 'Vòng mẹo tiếp tục tự chuyển.';
-  });
-
   document.addEventListener('visibilitychange', startTimer);
-  reducedMotion.addEventListener?.('change', updatePauseButton);
-
-  updatePauseButton();
   startTimer();
 })();

@@ -86,8 +86,8 @@ $warn = ($d['has_rule'] && !empty($d['message'])) ? htmlspecialchars($d['message
   .guide-card { border: 1px solid #cbd5e1; border-left: 5px solid #0f766e; border-radius: 10px; padding: 14px 16px; background: #fff; color: #0f172a; max-width: 480px; }
   .guide-card h3 { margin: 0 0 8px; font-size: 16px; color: #0f766e; }
   .guide-row { margin: 6px 0; font-size: 14px; line-height: 1.45; }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #e2e8f0; margin-left: 6px; }
-  .warn { margin-top: 8px; padding: 8px 10px; background: #fef3c7; border-radius: 6px; font-size: 13px; color: #92400e; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 14px; background: #e2e8f0; margin-left: 6px; }
+  .warn { margin-top: 8px; padding: 8px 10px; background: #fef3c7; border-radius: 6px; font-size: 14px; color: #92400e; }
 </style>
 </head>
 <body>

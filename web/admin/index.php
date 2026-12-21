@@ -283,7 +283,7 @@ endif;
                       <option value="<?= $k ?>" <?= $fb['status'] === $k ? 'selected' : '' ?>><?= $v ?></option>
                     <?php endforeach; ?>
                   </select>
-                  <button type="submit" style="margin-top:0;padding:5px 10px;font-size:12px;">Lưu</button>
+                  <button type="submit" style="margin-top:0;padding:5px 10px;font-size: 14px;">Lưu</button>
                 </form>
               </td>
             </tr>
