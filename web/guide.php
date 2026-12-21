@@ -12,10 +12,10 @@ $currentUser = Auth::user($store);
 $csrfToken = Auth::token();
 $activePage = 'guide';
 $guides = [
-    ['code' => 'tai_che', 'name' => 'Tái chế', 'examples' => 'Chai nhựa, lon kim loại, giấy sạch, bìa carton.', 'tip' => 'Đổ hết nước; giữ giấy khô và sạch trước khi bỏ.'],
-    ['code' => 'huu_co', 'name' => 'Hữu cơ', 'examples' => 'Thức ăn thừa, vỏ trái cây, bã trà hoặc cà phê.', 'tip' => 'Gạt thức ăn khỏi khay; hạn chế để lẫn túi nilon.'],
-    ['code' => 'nguy_hai', 'name' => 'Nguy hại', 'examples' => 'Pin, bóng đèn, bình xịt, thiết bị điện tử nhỏ.', 'tip' => 'Không bỏ chung với rác thường; làm theo biển chỉ dẫn tại khu vực.'],
-    ['code' => 'rac_con_lai', 'name' => 'Rác còn lại', 'examples' => 'Giấy ăn đã dùng, túi bẩn, hộp xốp.', 'tip' => 'Nếu vật liệu bẩn hoặc khó phân loại, xem quy định ở địa điểm đang đứng.'],
+    ['code' => 'tai_che', 'image' => '/assets/guide_tai_che.svg', 'name' => 'Tái chế', 'examples' => 'Chai nhựa, lon kim loại, giấy sạch, bìa carton.', 'tip' => 'Đổ hết nước; giữ giấy khô và sạch trước khi bỏ.'],
+    ['code' => 'huu_co', 'image' => '/assets/guide_huu_co.svg', 'name' => 'Hữu cơ', 'examples' => 'Thức ăn thừa, vỏ trái cây, bã trà hoặc cà phê.', 'tip' => 'Gạt thức ăn khỏi khay; hạn chế để lẫn túi nilon.'],
+    ['code' => 'nguy_hai', 'image' => '/assets/guide_nguy_hai.svg', 'name' => 'Nguy hại', 'examples' => 'Pin, bóng đèn, bình xịt, thiết bị điện tử nhỏ.', 'tip' => 'Không bỏ chung với rác thường; làm theo biển chỉ dẫn tại khu vực.'],
+    ['code' => 'rac_con_lai', 'image' => '/assets/guide_con_lai.svg', 'name' => 'Rác còn lại', 'examples' => 'Giấy ăn đã dùng, túi bẩn, hộp xốp.', 'tip' => 'Nếu vật liệu bẩn hoặc khó phân loại, xem quy định ở địa điểm đang đứng.'],
 ];
 ?>
 <!doctype html>
@@ -38,6 +38,7 @@ $guides = [
         <article class="guide-row">
           <span class="guide-number">0<?= $index + 1 ?></span>
           <span class="guide-dot guide-dot-<?= htmlspecialchars($guide['code'], ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></span>
+          <img class="guide-illustration" src="<?= htmlspecialchars($guide['image'], ENT_QUOTES, 'UTF-8') ?>" alt="" width="80" height="64" loading="lazy">
           <div class="guide-main"><h2><?= htmlspecialchars($guide['name'], ENT_QUOTES, 'UTF-8') ?></h2><p><?= htmlspecialchars($guide['examples'], ENT_QUOTES, 'UTF-8') ?></p></div>
           <p class="guide-tip"><?= htmlspecialchars($guide['tip'], ENT_QUOTES, 'UTF-8') ?></p>
         </article>

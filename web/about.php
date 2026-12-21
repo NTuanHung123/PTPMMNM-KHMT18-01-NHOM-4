@@ -27,6 +27,18 @@ $activePage = 'about';
       <div><p class="eyebrow">BÀI TẬP LỚN · FIT4111</p><h1>Thói quen nhỏ,<br><em>khuôn viên xanh.</em></h1></div>
       <p>Đúng chỗ giúp sinh viên tra cách phân loại rác theo địa điểm trong trường Đại học Đại Nam và tìm đường tới thùng phù hợp.</p>
     </section>
+    <section class="about-visual" aria-label="Bản đồ khuôn viên và cách tìm thùng rác">
+      <div class="about-visual-copy">
+        <p class="eyebrow">TỪ VỊ TRÍ ĐẾN HƯỚNG ĐI</p>
+        <h2>Chọn nơi mình đứng.<br><em>Tìm đúng thùng.</em></h2>
+        <p>Quy tắc phân loại đi cùng từng khu vực. Bản đồ nối hướng dẫn ấy với một lộ trình đi bộ ngắn trong trường.</p>
+        <a class="text-link" href="/map.php">Xem bản đồ khuôn viên <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="about-map-figure">
+        <img src="/assets/campus-map-base.webp" alt="Sơ đồ khuôn viên Đại học Đại Nam với các khu vực và điểm đặt thùng" width="1152" height="864" loading="lazy">
+        <figcaption><span>SƠ ĐỒ KHUÔN VIÊN</span><strong>Các điểm bỏ rác được đánh dấu theo khu vực.</strong></figcaption>
+      </figure>
+    </section>
     <section class="about-copy">
       <article><p class="eyebrow">CÁCH HỆ THỐNG HOẠT ĐỘNG</p><h2>Ảnh gợi ý, người dùng xác nhận.</h2><p>Dịch vụ Python đưa ra loại rác dự kiến. Bạn có thể sửa nhóm, chọn địa điểm khác, rồi xem quy tắc do quản trị viên cập nhật. Bản đồ tính đường đi tới thùng đang hoạt động.</p></article>
       <article><p class="eyebrow">DỮ LIỆU &amp; GIỚI HẠN</p><h2>Gợi ý không thay cho kiểm tra.</h2><p>Mô hình thử nghiệm dựa trên dữ liệu TACO. Ảnh mới, ánh sáng, góc chụp và vật thể ngoài danh mục có thể làm kết quả chưa chính xác. Hãy xác nhận nhóm rác trước khi làm theo hướng dẫn.</p></article>
