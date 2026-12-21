@@ -57,10 +57,8 @@ foreach ($sampleLabels as $filename => $label) {
           <span id="heroTipText">Gấp gọn carton trước khi bỏ vào thùng tái chế.</span>
         </div>
         <div class="tip-controls" role="group" aria-label="Điều khiển mẹo phân loại">
-          <button type="button" id="heroTipPrevious" aria-label="Mẹo trước">‹</button>
           <span class="tip-count" id="heroTipCount" aria-hidden="true">01 / 03</span>
           <button class="tip-pause" type="button" id="heroTipPause" aria-label="Tạm dừng vòng mẹo" aria-pressed="false">Ⅱ</button>
-          <button type="button" id="heroTipNext" aria-label="Mẹo tiếp theo">›</button>
         </div>
         <span class="visually-hidden-status" id="heroTipStatus" role="status" aria-live="polite"></span>
       </div>

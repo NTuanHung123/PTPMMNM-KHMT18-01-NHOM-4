@@ -33,16 +33,12 @@
   const text = document.getElementById('heroTipText');
   const count = document.getElementById('heroTipCount');
   const status = document.getElementById('heroTipStatus');
-  const previous = document.getElementById('heroTipPrevious');
-  const next = document.getElementById('heroTipNext');
   const pause = document.getElementById('heroTipPause');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let activeIndex = 0;
   let timer = null;
   let paused = false;
-  let pointerInside = false;
-  let focusInside = false;
 
   tips.forEach((tip) => {
     const preload = new Image();
@@ -69,7 +65,7 @@
 
   function startTimer() {
     stopTimer();
-    if (paused || pointerInside || focusInside || document.hidden || reducedMotion.matches) return;
+    if (paused || document.hidden) return;
     timer = window.setTimeout(() => {
       showTip(activeIndex + 1, false);
       startTimer();
@@ -93,40 +89,13 @@
     if (announce) status.textContent = `Mẹo ${activeIndex + 1} trong ${tips.length}: ${tip.title} ${tip.text}`;
   }
 
-  previous.addEventListener('click', () => {
-    showTip(activeIndex - 1, true);
-    startTimer();
-  });
-  next.addEventListener('click', () => {
-    showTip(activeIndex + 1, true);
-    startTimer();
-  });
   pause.addEventListener('click', () => {
     paused = !paused;
-    if (!paused) focusInside = false;
     updatePauseButton();
     startTimer();
     status.textContent = paused ? 'Đã tạm dừng vòng mẹo.' : 'Vòng mẹo tiếp tục tự chuyển.';
   });
 
-  carousel.addEventListener('pointerenter', () => {
-    pointerInside = true;
-    stopTimer();
-  });
-  carousel.addEventListener('pointerleave', () => {
-    pointerInside = false;
-    startTimer();
-  });
-  carousel.addEventListener('focusin', () => {
-    focusInside = true;
-    stopTimer();
-  });
-  carousel.addEventListener('focusout', (event) => {
-    if (!carousel.contains(event.relatedTarget)) {
-      focusInside = false;
-      startTimer();
-    }
-  });
   document.addEventListener('visibilitychange', startTimer);
   reducedMotion.addEventListener?.('change', updatePauseButton);
 
