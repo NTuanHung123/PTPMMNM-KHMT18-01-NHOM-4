@@ -1,0 +1,15 @@
+# Python & AI cache
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+ai/cache_crops/
+ai/models/taco_sha1_cache.json
+TACO/data/batch_*/
+
+# Runtime uploads & local JSON fallback DB
+web/uploads/*.jpg
+web/uploads/*.jpeg
+web/uploads/*.png
+web/uploads/*.webp
+web/storage/local_db.json

@@ -1,0 +1,36 @@
+{
+ "version": "20261219-1112",
+ "threshold": 0.6,
+ "classes": [
+  "chai_nhua",
+  "nap_chai_nhua",
+  "lon",
+  "chai_thuy_tinh",
+  "tai_che_khac",
+  "thuoc_la",
+  "mang_nhua",
+  "bao_bi_nhua",
+  "ong_hut_nhua",
+  "thuy_tinh_vo",
+  "xop",
+  "coc_nhua",
+  "khong_tai_che_khac",
+  "khong_xac_dinh"
+ ],
+ "group_of": {
+  "chai_nhua": "tai_che",
+  "nap_chai_nhua": "tai_che",
+  "lon": "tai_che",
+  "chai_thuy_tinh": "tai_che",
+  "tai_che_khac": "tai_che",
+  "thuoc_la": "khong_tai_che",
+  "mang_nhua": "khong_tai_che",
+  "bao_bi_nhua": "khong_tai_che",
+  "ong_hut_nhua": "khong_tai_che",
+  "thuy_tinh_vo": "khong_tai_che",
+  "xop": "khong_tai_che",
+  "coc_nhua": "khong_tai_che",
+  "khong_tai_che_khac": "khong_tai_che",
+  "khong_xac_dinh": "khong_xac_dinh"
+ }
+}
