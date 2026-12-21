@@ -188,27 +188,23 @@ git clone https://github.com/NTuanHung123/PTPMMNM-KHMT18-01-NHOM-4.git
 cd PTPMMNM-KHMT18-01-NHOM-4
 ```
 
-### 2. Cách 1: Chạy nhanh bằng Docker Compose (Khuyên dùng)
+### 2. Chạy giao diện nhanh trên Windows
 
-**Yêu cầu:** Đã cài Docker và Docker Compose.
+**Yêu cầu:** PHP 8.1 trở lên, có bật `fileinfo` và `mbstring`. Khi chưa bật MySQL, hệ thống tự tạo dữ liệu mẫu JSON bên ngoài thư mục web.
 
-```bash
-docker compose up -d --build
+Mở PowerShell tại thư mục dự án và chạy:
+
+```powershell
+$env:DB_DRIVER = "json"
+$env:AI_MOCK_MODE = "1"
+php -S 127.0.0.1:8080 -t web
 ```
 
-Sau khi các container khởi động xong:
-- **Giao diện người dùng:** `http://localhost:8080`
-- **Trang quản trị:** `http://localhost:8080/admin/index.php` (mật khẩu mặc định `admin123`, có thể đổi qua biến môi trường `ADMIN_PASSWORD`)
-- **AI Service (FastAPI):** `http://localhost:8001`
-- **MySQL 8.0:** `localhost:3306` (database `campus_waste_db`, user `waste_user`, password `waste_password`)
+Mở `http://127.0.0.1:8080`. Chế độ AI giả lập giúp xem đầy đủ luồng giao diện; nó luôn trả về một nhãn minh họa, nên hãy xác nhận hoặc tự chọn nhóm rác. Để dùng mô hình thật, chạy dịch vụ Python theo phần 4 bên dưới và bỏ dòng `$env:AI_MOCK_MODE = "1"`.
 
-Dừng hệ thống khi không dùng:
+Người dùng tạo tài khoản tại **Tạo tài khoản**. Tài khoản mới có vai trò user. Tài khoản quản trị mặc định khi chạy lần đầu là `admin@dainam.edu.vn` / `admin123`; nên đặt `ADMIN_EMAIL` và `ADMIN_PASSWORD` trước lần khởi chạy đầu tiên nếu cần thông tin khác. Chỉ admin mới vào được `/admin/index.php`.
 
-```bash
-docker compose down
-```
-
-### 3. Cách 2: Cài đặt trên Ubuntu Server (22.04 / 24.04)
+### 3. Cài đặt trên Ubuntu Server (22.04 / 24.04)
 
 Repo có sẵn script cài đặt tự động Apache, PHP, MySQL, Python venv và khởi tạo database:
 
@@ -227,7 +223,7 @@ Sau khi chạy script:
    sudo systemctl enable --now waste-ai
    ```
 
-### 4. Cách 3: Chạy thủ công trên máy cá nhân (Windows / Linux)
+### 4. Chạy thủ công với AI thật và MySQL (Windows / Linux)
 
 **Yêu cầu:** PHP >= 8.1 (có extension `pdo_mysql`, `curl`, `mbstring`, `fileinfo`), Python >= 3.10, và MySQL 8.0.
 
@@ -238,6 +234,7 @@ Sau khi chạy script:
    ```
    ```bash
    mysql -u root -p campus_waste_db < database/migrations/001_init_schema.sql
+   mysql -u root -p campus_waste_db < database/migrations/002_users.sql
    mysql -u root -p campus_waste_db < database/seed/001_campus_4_classes.sql
    ```
 
@@ -261,8 +258,7 @@ Sau khi chạy script:
    ```
    Mở trình duyệt và truy cập `http://127.0.0.1:8080`.
 
-   *(Tùy chọn)* Cấu hình kết nối DB/AI qua biến môi trường nếu khác mặc định trong `web/config/database.php`:
-   `DB_HOST` (`127.0.0.1`), `DB_PORT` (`3306`), `DB_NAME` (`campus_waste_db`), `DB_USER` (`root`), `DB_PASS` (`""`), `AI_SERVICE_URL` (`http://127.0.0.1:8001`), `ADMIN_PASSWORD` (`admin123`).
+   *(Tùy chọn)* Cấu hình kết nối DB/AI qua biến môi trường nếu khác mặc định trong `web/config/config.php`: `DB_DRIVER` (`auto`, `mysql` hoặc `json`), `DB_HOST` (`127.0.0.1`), `DB_PORT` (`3306`), `DB_NAME` (`campus_waste_db`), `DB_USER` (`root`), `DB_PASS` (`""`), `AI_SERVICE_URL` (`http://127.0.0.1:8001`), `ADMIN_EMAIL` và `ADMIN_PASSWORD`.
 
 ---
 
